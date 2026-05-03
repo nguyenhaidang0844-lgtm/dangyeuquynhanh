@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Ôn tập Lịch sử 11 - Kiểm tra cuối kỳ II</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            background: #f0f2f5;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            margin: 0;
+            padding: 24px 16px;
+            color: #1e2a3e;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            padding: 24px 28px;
+        }
+        h1 {
+            font-size: 1.8rem;
+            margin-top: 0;
+            margin-bottom: 0.25rem;
+            color: #0b3b5f;
+            border-left: 6px solid #d43f1d;
+            padding-left: 18px;
+        }
+        .sub {
+            color: #2c5282;
+            margin-bottom: 28px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 12px;
+            font-weight: 500;
+        }
+        .section {
+            background: #ffffff;
+            margin-bottom: 32px;
+            border-radius: 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: #eef2ff;
+            padding: 12px 20px;
+            border-radius: 40px;
+            margin-bottom: 20px;
+            display: inline-block;
+            color: #1e3a8a;
+            letter-spacing: -0.2px;
+        }
+        .question-card {
+            background: #fefefe;
+            border: 1px solid #e9ecef;
+            border-radius: 24px;
+            padding: 20px 24px;
+            margin-bottom: 24px;
+            transition: 0.1s;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+        }
+        .question-text {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 14px;
+            color: #0c4a6e;
+            background: #f8fafc;
+            padding: 8px 14px;
+            border-radius: 20px;
+            line-height: 1.4;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-left: 12px;
+        }
+        .option {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap;
+            cursor: pointer;
+            padding: 6px 8px;
+            border-radius: 16px;
+            transition: background 0.1s;
+        }
+        .option:hover {
+            background: #f1f5f9;
+        }
+        input[type="radio"], input[type="radio"]:checked {
+            accent-color: #c2410c;
+            transform: scale(1.05);
+        }
+        .tf-statement {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 12px;
+            padding: 8px 12px;
+            background: #f9f9fb;
+            border-radius: 20px;
+            border-left: 4px solid #cbd5e1;
+        }
+        .tf-statement p {
+            margin: 0;
+            flex: 1;
+            font-weight: 500;
+        }
+        .tf-radio-group {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+        }
+        .tf-radio-group label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .badge {
+            background: #e2e3e8;
+            border-radius: 30px;
+            padding: 2px 10px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        hr {
+            margin: 16px 0;
+        }
+        .button-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 32px 0 20px;
+        }
+        .btn {
+            border: none;
+            background: #1e3a8a;
+            color: white;
+            font-weight: 600;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        .btn-secondary {
+            background: #475569;
+        }
+        .btn:hover {
+            background: #0f2b6d;
+            transform: scale(0.98);
+        }
+        .btn-secondary:hover {
+            background: #334155;
+        }
+        .score-panel {
+            background: #fef9e3;
+            border-radius: 32px;
+            padding: 18px 24px;
+            margin-top: 24px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: 1px solid #fde68a;
+        }
+        .correct-feedback {
+            font-size: 0.85rem;
+            margin-top: 12px;
+            background: #e6f7ec;
+            padding: 8px 14px;
+            border-radius: 28px;
+            display: inline-block;
+        }
+        .incorrect {
+            background: #ffe6e5;
+            border-left: 5px solid #dc2626;
+        }
+        .correct-highlight {
+            background: #e0f2e9;
+            border-left: 5px solid #2b9348;
+        }
+        footer {
+            text-align: center;
+            margin-top: 28px;
+            font-size: 0.75rem;
+            color: #5b6e8c;
+        }
+        @media (max-width: 680px) {
+            .container {
+                padding: 16px;
+            }
+            .tf-statement {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .tf-radio-group {
+                margin-top: 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📜 LỊCH SỬ 11 – ÔN TẬP CUỐI KỲ II</h1>
+    <div class="sub">✅ Trắc nghiệm nhiều lựa chọn (câu 1→20) & Đúng/Sai (câu 21→26) | Chọn đáp án và kiểm tra kết quả</div>
+
+    <div id="quizApp">
+        <!-- Phần I: Multiple choice sẽ được render bằng JS -->
+        <div class="section">
+            <div class="section-title">📌 PHẦN I: Trắc nghiệm (20 câu – 3.0 điểm)</div>
+            <div id="mcqContainer"></div>
+        </div>
+
+        <!-- Phần II: True/False -->
+        <div class="section">
+            <div class="section-title">⚖️ PHẦN II: Đúng / Sai (6 câu – 4.0 điểm)</div>
+            <div id="tfContainer"></div>
+        </div>
+
+        <div class="button-bar">
+            <button class="btn" id="submitBtn">📊 NỘP BÀI & TÍNH ĐIỂM</button>
+            <button class="btn btn-secondary" id="resetBtn">🔄 LÀM LẠI</button>
+        </div>
+        <div id="resultPanel" class="score-panel" style="display: none;">
+            <!-- Kết quả sẽ hiển thị ở đây -->
+        </div>
+        <footer>✍️ Dựa theo nội dung ôn tập chuẩn. Đáp án được đánh dấu gạch chân trong tài liệu gốc.</footer>
+    </div>
+</div>
+
+<script>
+    // -------------------- DỮ LIỆU CÂU HỎI TRẮC NGHIỆM (câu 1 -> 20) --------------------
+    const mcqQuestions = [
+        { text: "1. Nửa sau thế kỷ XIX, Xiêm tiến hành công cuộc cải cách trong hoàn cảnh nào?", options: ["A. Khủng hoảng kinh tế, xã hội, chính trị nghiêm trọng.", "B. Nguy cơ bị thực dân phương Tây biến thành thuộc địa.", "C. Những mâu thuẫn xã hội, giai cấp diễn ra hết sức gay gắt."], correct: "B" },
+        { text: "2. Sau khi giành độc lập, tình hình kinh tế các nước Đông Nam Á như thế nào?", options: ["A. Phát triển rất mạnh mẽ.", "B. Nghèo nàn và lạc hậu.", "C. Công nghiệp phát triển.", "D. Phát triển thương nghiệp."], correct: "B" },
+        { text: "3. Sau khi giành độc lập, quá trình tái thiết đất nước của các quốc gia Đông Nam Á đã đạt kết quả nào sau đây?", options: ["A. Phát triển rất nhanh.", "B. Lệ thuộc phương Tây.", "C. Kinh tế nhiều hạn chế.", "D. Cơ sở hạ tầng còn thấp."], correct: "A" },
+        { text: "4. Cuộc kháng chiến nào trong lịch sử Việt Nam đã mở ra thời kỳ độc lập tự chủ lâu dài cho dân tộc?", options: ["A. Kháng chiến chống quân Nam Hán năm 938.", "B. Kháng chiến chống Tống thời Tiền Lê năm 981.", "C. Kháng chiến chống Tống thời Lý năm 1077.", "D. Khởi nghĩa Lam Sơn từ năm 1417 đến 1427."], correct: "A" },
+        { text: "5. Trong lịch sử chống giặc ngoại xâm của dân tộc Việt Nam đến trước Cách mạng tháng Tám năm 1945, cuộc kháng chiến nào sau đây không giành được thắng lợi?", options: ["A. Kháng chiến chống quân Minh xâm lược của nhà Hồ.", "B. Kháng chiến chống quân Thanh của Quang Trung.", "C. Kháng chiến chống quân Mông - Nguyên của nhà Trần.", "D. Kháng chiến chống quân Nam Hán của Ngô Quyền."], correct: "A" },
+        { text: "6. “Đời vua Thái Tổ, Thái Tông / Thóc lúa đầy đồng, trâu chẳng buồn ăn” Hai câu thơ trên thể hiện điều gì?", options: ["A. Nông nghiệp phát triển thịnh đạt.", "B. Quyền lợi của nhân dân được bảo vệ.", "C. Tình hình chính trị ổn định, ít mâu thuẫn.", "D. Quyền lực tập trung vào tay nhà vua."], correct: "A" },
+        { text: "7. So với pháp luật nước ta hiện nay, bộ luật Hồng Đức có điểm tương đồng là gì?", options: ["A. Bảo vệ phụ nữ, trẻ em.", "B. Cấm giết mổ trâu, bò.", "C. Bảo vệ giai cấp thống trị.", "D. Các hình phạt nặng nề."], correct: "A" },
+        { text: "8. Cuộc cải cách của vua Minh Mạng (thế kỉ XIX) có ý nghĩa quan trọng nào sau đây?", options: ["A. Xóa bỏ tình trạng 'bế quan tỏa cảng' của đất nước.", "B. Xóa bỏ tình trạng cát cứ của các thế lực phong kiến.", "C. Đặt cơ sở cho sự phân chia hành chính hiện nay.", "D. Hoàn thành thống nhất đất nước về mặt lãnh thổ."], correct: "C" },
+        { text: "9. Cuộc cải cách của vua Minh Mạng (nửa đầu thế kỉ XIX) và cuộc cải cách của vua Lê Thánh Tông (thế kỉ XV) có điểm giống nhau nào sau đây?", options: ["A. Nâng cao vai trò quản lí của chính quyền ở trung ương.", "B. Khuyến khích, tạo điều kiện cho ngoại thương phát triển.", "C. Ưu tiên cho sự nghiệp thống nhất đất nước về lãnh thổ.", "D. Chú trọng phát triển kinh tế, xã hội theo hướng hiện đại."], correct: "A" },
+        { text: "10. Cuộc cải cách của vua Minh Mạng và vua Lê Thánh Tông có điểm giống nhau nào sau đây?", options: ["A. Khuyến khích, tạo điều kiện cho ngoại thương phát triển.", "B. Ưu tiên cho sự nghiệp thống nhất đất nước về lãnh thổ.", "C. Chú trọng phát triển kinh tế, xã hội theo hướng hiện đại.", "D. Tăng cường và tập trung quyền lực trong tay hoàng đế."], correct: "D" },
+        { text: "11. Cuộc cải cách của vua Minh Mạng và vua Lê Thánh Tông có điểm giống nhau nào sau đây?", options: ["A. Khuyến khích, tạo điều kiện cho ngoại thương phát triển.", "B. Tác động đến sự phát triển của đất nước trên nhiều mặt.", "C. Ưu tiên cho sự nghiệp thống nhất đất nước về lãnh thổ.", "D. Chú trọng phát triển kinh tế, xã hội theo hướng hiện đại."], correct: "B" },
+        { text: "12. Từ những chính sách cải cách của vua Lê Thánh Tông thế kỷ XV, hiện nay có thể rút ra bài học kinh nghiệm gì để xây dựng và bảo vệ Tổ quốc?", options: ["A. Coi trọng giáo dục để đào tạo nhân tài cho đất nước.", "B. Tập trung quyền lực vào tay người đứng đầu đất nước.", "C. Thường xuyên tổ chức các cuộc duyệt binh, tập trận.", "D. Đưa thanh niên sang các nước để học tập và rèn luyện."], correct: "A" },
+        { text: "13. Nhận định Lê Thánh Tông là 'minh quân, hùng tài đại lược' là đúng hay sai, Vì sao?", options: ["A. Đúng, vì những thành tựu mà đất nước ta đạt được dưới sự cai trị của ông.", "B. Đúng, vì vua Lê Thánh Tông đã giải oan cho Nguyễn Trãi sau khi lên ngôi.", "C. Sai, vì trong thời gian ở ngôi vua ông cũng đã phạm nhiều sai lầm rất lớn.", "D. Sai, vì sau khi Ông mất không lâu, nhà Lê sơ rơi vào tình trạng khủng hoảng."], correct: "A" },
+        { text: "14. Việc tìm hiểu và đánh giá đúng những cải cách của Lê Thánh Tông giúp học sinh ngày nay hình thành thái độ nào sau đây?", options: ["A. Tự hào và trân trọng những giá trị cải cách tiến bộ trong lịch sử dân tộc.", "B. Cho rằng các cải cách trong lịch sử không còn giá trị hiện nay.", "C. Chỉ quan tâm đến các thành tựu quân sự của đất nước.", "D. Phủ nhận vai trò của các vị vua trong lịch sử Việt Nam."], correct: "A" },
+        { text: "15. Từ những cải cách của Lê Thánh Tông ở thế kỷ XV, bài học nào sau đây có ý nghĩa thiết thực nhất trong việc xây dựng bộ máy nhà nước hiện nay?", options: ["A. Tăng cường quyền lực tuyệt đối cho người đứng đầu.", "B. Thiết lập cơ chế kiểm soát quyền lực giữa các cơ quan nhà nước.", "C. Duy trì chế độ thi cử Nho học như thời phong kiến.", "D. Tập trung phát triển quân sự thay vì kinh tế."], correct: "B" },
+        { text: "16. Một trong những đóng góp to lớn của vua Minh Mạng (1820 – 1840) đối với lịch sử dân tộc Việt Nam là gì?", options: ["A. Bảo vệ chủ quyền đối với quần đảo Hoàng Sa và Trường Sa.", "B. Đã xây dựng Việt Nam thành cường quốc số một ở Châu Á.", "C. Tạo điều kiện cho giáo dục Nho học và chữ Nôm phát triển.", "D. Đã cho khôi phục và xây dựng mới hoàng thành Thăng Long."], correct: "A" },
+        { text: "17. Một trong những bài học rút ra từ cuộc cải cách của vua Minh Mạng (nửa đầu thế kỉ XIX) còn giá trị đến ngày nay là", options: ["A. xây dựng đạo đức công vụ cho đội ngũ cán bộ trong bộ máy quản lý nhà nước.", "B. tăng cường sức mạnh quân sự đối đầu với âm mưu của các nước Đông Nam Á.", "C. củng cố tính chuyên chế của nhà nước, đàn áp các thế lực có tư tưởng chống đối.", "D. tăng cường quyền lực cho chính quyền trung ương để hạn chế cát cứ địa phương."], correct: "A" },
+        { text: "18. Cuộc cải cách của vua Minh Mạng (nửa đầu thế kỉ XIX) và cuộc cải cách của vua Lê Thánh Tông (thế kỉ XV) có điểm khác biệt nào sau đây?", options: ["A. Thành lập lục Bộ để giúp việc cho nhà vua.", "B. Tăng cường quyền lực tuyệt đối của nhà vua.", "C. Củng cố chế độ quân chủ chuyên chế tập quyền.", "D. Chia cả nước thành 30 tỉnh và phủ Thừa Thiên."], correct: "D" },
+        { text: "19. Biển Đông có vị trí chiến lược quan trọng trong giao thông hàng hải quốc tế vì", options: ["A. là tuyến đường biển duy nhất trên thế giới.", "B. tập trung nhiều tuyến đường biển chiến lược.", "C. ít có sự hoạt động của áp thất nhiệt đới, bão.", "D. bị nhiều cường quốc lớn chi phối, khống chế."], correct: "B" },
+        { text: "20. Nội dung nào sau đây phản ánh đúng về tầm quan trọng chiến lược của Biển Đông đối với sự phát triển kinh tế Việt Nam?", options: ["A. Hệ thống đảo, quần đảo trên Biển Đông chỉ thuận lợi để đầu tư và phát triển du lịch.", "B. Việt Nam được đánh giá là quốc gia có lợi thế và tiềm năng to lớn về tài nguyên biển.", "C. Vùng biển rộng lớn với nhiều hòn đảo là không gian trọng yếu để phát triển văn hóa.", "D. Biển đảo là nguồn cung cấp lương thực chủ yếu cho cuộc sống của nhân dân Việt Nam."], correct: "B" }
+    ];
+
+    // -------------------- DỮ LIỆU ĐÚNG/SAI (câu 21-26) --------------------
+    // Mỗi câu tf gồm: câu hỏi gốc (đoạn tư liệu + nội dung) và 4 mệnh đề a,b,c,d, kèm mảng đúng (true: đáp án ĐÚNG, false: đáp án SAI)
+    const tfQuestions = [
+        { // câu 21: dựa theo tư liệu Tây Sơn
+            title: "21. (Đọc đoạn tư liệu về khởi nghĩa Tây Sơn) Xét các nhận định sau:",
+            statements: [
+                "a) Khởi nghĩa Tây Sơn là cuộc khởi nghĩa nông dân duy nhất trong thời phong kiến Việt Nam.",
+                "b) Khởi nghĩa Tây Sơn đánh tan quân Xiêm và quân Tống.",
+                "c) Khởi nghĩa Tây Sơn đã không lật đổ được nền thống trị của các tập đoàn phong kiến phản động.",
+                "d) Chiến thắng của cuộc khởi nghĩa Tây Sơn đã kết thúc tình trạng phân chia đất nước."
+            ],
+            correctAnswers: [false, false, false, true] // chỉ d đúng
+        },
+        { // câu 22: chế độ quân điền Lê Thánh Tông
+            title: "22. (Đoạn tư liệu về chế độ quân điền năm 1477 của Lê Thánh Tông) Đánh giá các nhận định:",
+            statements: [
+                "a) Chế độ quân điền mà vua Lê Thánh Tông ban hành có điểm tích cực là đảm bảo cho người dân có ruộng đất để cày cấy, canh tác.",
+                "b) Với chính sách quân điền, nhà nước Lê sơ trở thành thế lực địa chủ tối cao, làng xã biến thành đơn vị thay mặt nhà nước quản lý ruộng đất.",
+                "c) Đoạn trích cung cấp thông tin về một số biện pháp cải cách của vua Lê Thánh Tông trên lĩnh vực kinh tế.",
+                "d) Trong bối cảnh lịch sử lúc bấy giờ, chính sách quân điền gây ra nhiều hệ quả tiêu cực hơn là tích cực."
+            ],
+            correctAnswers: [true, true, true, false] // a,b,c đúng; d sai
+        },
+        { // câu 23: Hồ Quý Ly quân sự
+            title: "23. (Đoạn tư liệu về xây dựng thành Tây Đô và phòng thủ của Hồ Quý Ly) Xét các mệnh đề:",
+            statements: [
+                "a) Tư liệu đề cập đến nội dung trong cải cách về mặt quân sự của Hồ Quý Ly.",
+                "b) Cải cách đã góp phần tăng cường hệ thống phòng thủ và sức mạnh quân sự.",
+                "c) Trong cải cách, Hồ Quý Ly chú trọng yếu tố sức mạnh chiến tranh nhân dân.",
+                "d) Nhờ cải cách quân sự, nhà Hồ đã đủ tiềm lực để kháng chiến chống Minh."
+            ],
+            correctAnswers: [true, true, false, false] // a,b đúng
+        },
+        { // câu 24: Hoàng Sa Trường Sa vị trí chiến lược
+            title: "24. (Đoạn tư liệu về quần đảo Hoàng Sa và Trường Sa - vị trí chiến lược) Đánh giá:",
+            statements: [
+                "a) Tư liệu nói về vị trí chiến lược của Hoàng Sa và Trường Sa về quân sự.",
+                "b) Việt Nam đã sử dụng hai quần đảo để kiểm soát và khống chế biển Đông.",
+                "c) Hoàng Sa và Trường Sa là tuyến phòng thủ từ sớm từ xa của Việt Nam.",
+                "d) Từ sau năm 1975, Việt Nam hoàn toàn kiểm soát và làm chủ hai quần đảo."
+            ],
+            correctAnswers: [true, false, true, false] // a,c đúng
+        },
+        { // câu 25: Cải cách Minh Mạng
+            title: "25. (Nhận định về cải cách hành chính của vua Minh Mạng) Xét các phát biểu:",
+            statements: [
+                "a) Đoạn tư liệu phản ánh tác động tích cực và hạn chế trong cải cách của vua Minh Mạng trên lĩnh vực hành chính.",
+                "b) Một trong những hiệu quả tích cực trong cải cách của vua Minh Mạng là tạo dựng được mối quan hệ tốt đẹp với bên ngoài, củng cố khối đại đoàn kết dân tộc.",
+                "c) Cải cách của vua Minh Mạng đã thống nhất các đơn vị hành chính địa phương trong cả nước, thông qua đó hoàn thành thống nhất đất nước về mặt hành chính.",
+                "d) Cải cách của vua Minh Mạng đã góp phần ổn định tình hình đất nước nhưng không tạo được động lực thúc đẩy sự phát triển mạnh mẽ của kinh tế, chính trị đất nước."
+            ],
+            correctAnswers: [true, false, true, true] // a,c,d đúng
+        },
+        { // câu 26: Chiếu chỉ thời Lê
+            title: "26. (Đoạn tư liệu năm 1488 về xã trưởng) Các nhận định sau:",
+            statements: [
+                "a) Tư liệu đang nói về bản chiếu chỉ được vua Lê Thái Tổ ban hành năm 1488.",
+                "b) Mục đích của bản chiếu là để ngăn chặn việc kết bè, kết phái làm hại nhân dân.",
+                "c) Đây là một trong những cơ sở để nhà Nguyễn sau này đặt ra chế độ 'hồi tị'.",
+                "d) Đây là một trong những nội dung cải cách của vua Lê Thánh Tông thời Lê Sơ."
+            ],
+            correctAnswers: [false, true, true, true] // b,c,d đúng; a sai
+        }
+    ];
+
+    // ---------- Render các câu hỏi ----------
+    function renderMCQ() {
+        const container = document.getElementById('mcqContainer');
+        container.innerHTML = '';
+        mcqQuestions.forEach((q, idx) => {
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            card.setAttribute('data-qid', idx);
+            const qTextDiv = document.createElement('div');
+            qTextDiv.className = 'question-text';
+            qTextDiv.innerText = q.text;
+            card.appendChild(qTextDiv);
+            const optionsDiv = document.createElement('div');
+            optionsDiv.className = 'options';
+            q.options.forEach(opt => {
+                const optId = `mcq_${idx}_${opt.charAt(0)}`;
+                const label = document.createElement('label');
+                label.className = 'option';
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = `mcq_${idx}`;
+                radio.value = opt.charAt(0);
+                radio.id = optId;
+                const span = document.createElement('span');
+                span.innerText = opt;
+                label.appendChild(radio);
+                label.appendChild(span);
+                optionsDiv.appendChild(label);
+            });
+            card.appendChild(optionsDiv);
+            container.appendChild(card);
+        });
+    }
+
+    function renderTF() {
+        const container = document.getElementById('tfContainer');
+        container.innerHTML = '';
+        tfQuestions.forEach((tf, qIdx) => {
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            card.setAttribute('data-tf-idx', qIdx);
+            const titleDiv = document.createElement('div');
+            titleDiv.className = 'question-text';
+            titleDiv.innerText = tf.title;
+            card.appendChild(titleDiv);
+            tf.statements.forEach((stmt, stmtIdx) => {
+                const stmtDiv = document.createElement('div');
+                stmtDiv.className = 'tf-statement';
+                const stmtText = document.createElement('p');
+                stmtText.innerText = stmt;
+                const radioGroup = document.createElement('div');
+                radioGroup.className = 'tf-radio-group';
+                const trueLabel = document.createElement('label');
+                const trueRadio = document.createElement('input');
+                trueRadio.type = 'radio';
+                trueRadio.name = `tf_${qIdx}_${stmtIdx}`;
+                trueRadio.value = 'true';
+                trueLabel.appendChild(trueRadio);
+                trueLabel.appendChild(document.createTextNode(' Đúng'));
+                const falseLabel = document.createElement('label');
+                const falseRadio = document.createElement('input');
+                falseRadio.type = 'radio';
+                falseRadio.name = `tf_${qIdx}_${stmtIdx}`;
+                falseRadio.value = 'false';
+                falseLabel.appendChild(falseRadio);
+                falseLabel.appendChild(document.createTextNode(' Sai'));
+                radioGroup.appendChild(trueLabel);
+                radioGroup.appendChild(falseLabel);
+                stmtDiv.appendChild(stmtText);
+                stmtDiv.appendChild(radioGroup);
+                card.appendChild(stmtDiv);
+            });
+            container.appendChild(card);
+        });
+    }
+
+    // Tính điểm
+    function calculateScore() {
+        // Phần MCQ
+        let mcqCorrect = 0;
+        for (let i = 0; i < mcqQuestions.length; i++) {
+            const selected = document.querySelector(`input[name="mcq_${i}"]:checked`);
+            if (selected && selected.value === mcqQuestions[i].correct) {
+                mcqCorrect++;
+            }
+        }
+        const mcqPoints = (mcqCorrect / mcqQuestions.length) * 3.0; // 3 điểm tối đa
+        // Phần TF: 16 câu nhỏ, mỗi câu con 0.25 điểm (tổng 4 điểm)
+        let tfSubCorrect = 0;
+        let totalTFSub = 0;
+        for (let qIdx = 0; qIdx < tfQuestions.length; qIdx++) {
+            const tf = tfQuestions[qIdx];
+            for (let sIdx = 0; sIdx < tf.statements.length; sIdx++) {
+                totalTFSub++;
+                const selectedRadio = document.querySelector(`input[name="tf_${qIdx}_${sIdx}"]:checked`);
+                const isCorrectExpected = tf.correctAnswers[sIdx];
+                let userCorrect = false;
+                if (selectedRadio) {
+                    const userValue = selectedRadio.value === 'true';
+                    if (userValue === isCorrectExpected) userCorrect = true;
+                }
+                if (userCorrect) tfSubCorrect++;
+            }
+        }
+        const tfPoints = (tfSubCorrect / totalTFSub) * 4.0;
+        const totalScore = mcqPoints + tfPoints;
+        return { mcqCorrect, mcqTotal: mcqQuestions.length, tfSubCorrect, tfSubTotal: totalTFSub, mcqPoints, tfPoints, totalScore };
+    }
+
+    function showResultAndHighlight() {
+        const result = calculateScore();
+        const panel = document.getElementById('resultPanel');
+        panel.style.display = 'block';
+        panel.innerHTML = `
+            <div style="font-size:1.2rem;">🎯 KẾT QUẢ KIỂM TRA</div>
+            <div style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: 16px; margin-top: 12px;">
+                <div>📘 Phần I (20 câu): <strong>${result.mcqCorrect}/${result.mcqTotal}</strong> → ${result.mcqPoints.toFixed(2)} / 3.0 điểm</div>
+                <div>📖 Phần II (6 câu Đ/S): <strong>${result.tfSubCorrect}/${result.tfSubTotal}</strong> câu đúng → ${result.tfPoints.toFixed(2)} / 4.0 điểm</div>
+                <div>🏆 TỔNG ĐIỂM: <strong style="font-size:1.4rem;">${result.totalScore.toFixed(2)}</strong> / 7.0</div>
+            </div>
+            <div class="correct-feedback" style="margin-top: 16px;">✅ Đối chiếu đáp án: Gạch chân trong tài liệu là chính xác. Bạn có thể đối chiếu lại từng câu.</div>
+        `;
+        // Highlight cho phần MCQ (xanh nếu đúng, đỏ nếu sai ở chỗ chọn)
+        for (let i = 0; i < mcqQuestions.length; i++) {
+            const card = document.querySelector(`.question-card[data-qid='${i}']`);
+            if (!card) continue;
+            const selected = document.querySelector(`input[name="mcq_${i}"]:checked`);
+            const isCorrect = (selected && selected.value === mcqQuestions[i].correct);
+            if (selected) {
+                if (isCorrect) {
+                    card.style.border = "2px solid #2b9348";
+                    card.style.backgroundColor = "#f0fff4";
+                } else {
+                    card.style.border = "2px solid #dc2626";
+                    card.style.backgroundColor = "#fff5f5";
+                }
+            } else {
+                card.style.border = "1px solid #e2e8f0";
+                card.style.backgroundColor = "#fffaf0";
+            }
+        }
+        // TF highlighting
+        for (let qIdx = 0; qIdx < tfQuestions.length; qIdx++) {
+            const card = document.querySelector(`.question-card[data-tf-idx='${qIdx}']`);
+            if (!card) continue;
+            for (let sIdx = 0; sIdx < tfQuestions[qIdx].statements.length; sIdx++) {
+                const stmtDiv = card.querySelectorAll('.tf-statement')[sIdx];
+                if (!stmtDiv) continue;
+                const selectedRadio = document.querySelector(`input[name="tf_${qIdx}_${sIdx}"]:checked`);
+                const expected = tfQuestions[qIdx].correctAnswers[sIdx];
+                let isStmtCorrect = false;
+                if (selectedRadio) {
+                    const userVal = selectedRadio.value === 'true';
+                    if (userVal === expected) isStmtCorrect = true;
+                } else {
+                    isStmtCorrect = false;
+                }
+                if (selectedRadio && isStmtCorrect) {
+                    stmtDiv.classList.add('correct-highlight');
+                    stmtDiv.classList.remove('incorrect');
+                } else if (selectedRadio && !isStmtCorrect) {
+                    stmtDiv.classList.add('incorrect');
+                    stmtDiv.classList.remove('correct-highlight');
+                } else {
+                    stmtDiv.classList.remove('correct-highlight', 'incorrect');
+                }
+            }
+        }
+    }
+
+    function resetQuiz() {
+        // reset radio MCQ
+        document.querySelectorAll('input[type="radio"]').forEach(radio => radio.checked = false);
+        // reset styles
+        document.querySelectorAll('.question-card').forEach(card => {
+            card.style.border = "1px solid #e9ecef";
+            card.style.backgroundColor = "#fefefe";
+        });
+        document.querySelectorAll('.tf-statement').forEach(div => {
+            div.classList.remove('correct-highlight', 'incorrect');
+        });
+        const panel = document.getElementById('resultPanel');
+        panel.style.display = 'none';
+        panel.innerHTML = '';
+    }
+
+    // Event listeners
+    document.getElementById('submitBtn').addEventListener('click', showResultAndHighlight);
+    document.getElementById('resetBtn').addEventListener('click', resetQuiz);
+    
+    // Init render
+    renderMCQ();
+    renderTF();
+</script>
+</body>
+</html>
