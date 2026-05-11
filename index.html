@@ -3,161 +3,181 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ôn Tập Lịch Sử 11 - HKII 2025-2026</title>
+    <title>Ôn tập Lịch Sử 11 - HKII 2025-2026 | Siêu xe cảm hứng</title>
     <style>
         :root {
-            --bg: #f5f0e8;
-            --card: #fffef9;
-            --primary: #5d3a1a;
-            --accent: #b8860b;
+            --bg: #0d0d0d;
+            --card-bg: #1a1a1a;
+            --card-border: #333;
+            --text: #ddd;
+            --text-dim: #aaa;
+            --accent-mclaren: #F38B00;
+            --accent-porsche: #F5A623;
+            --accent: #F38B00;
+            --accent-glow: #ffaa33;
             --correct: #2e7d32;
             --wrong: #c62828;
-            --border: #d4c5a9;
-            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
             --font: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
-            --serif: 'Georgia', 'Times New Roman', serif;
+            --shadow: 0 8px 28px rgba(0,0,0,0.8);
+            --radius: 12px;
+            --transition: 0.2s ease;
         }
-
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-
         body {
             background: var(--bg);
             font-family: var(--font);
-            color: #3a2a14;
-            line-height: 1.7;
+            color: var(--text);
+            line-height: 1.6;
             min-height: 100vh;
-            background-image: radial-gradient(ellipse at 20% 10%, #fdf6e3 0%, #f5ead5 100%);
+            background-image: radial-gradient(ellipse at 30% 20%, #1c1c1c 0%, #000 90%);
+            background-attachment: fixed;
         }
-
         .container {
-            max-width: 960px;
+            max-width: 1000px;
             margin: 0 auto;
             padding: 20px 24px 50px;
         }
 
-        /* HEADER */
+        /* Header */
         .header {
             text-align: center;
             padding: 32px 20px 24px;
-            background: linear-gradient(180deg, #fffef9 0%, #fdf5e6 100%);
-            border-bottom: 3px double var(--accent);
-            margin-bottom: 28px;
-            border-radius: 0 0 16px 16px;
-            box-shadow: var(--shadow);
+            background: linear-gradient(180deg, #1e1e1e 0%, #111 100%);
+            border-bottom: 3px solid var(--accent);
+            margin-bottom: 32px;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7), 0 0 20px rgba(255,140,0,0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -30%; left: -10%;
+            width: 120%;
+            height: 160%;
+            background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,140,0,0.03) 10px, rgba(255,140,0,0.03) 12px);
+            pointer-events: none;
         }
         .header .badge {
             display: inline-block;
             background: var(--accent);
-            color: #fff;
-            font-weight: 700;
+            color: #000;
+            font-weight: 800;
             font-size: 0.85rem;
-            letter-spacing: 1px;
-            padding: 5px 18px;
-            border-radius: 20px;
-            margin-bottom: 8px;
+            letter-spacing: 2px;
+            padding: 6px 20px;
+            border-radius: 30px;
+            margin-bottom: 10px;
             text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(255,140,0,0.5);
         }
         .header h1 {
-            font-family: var(--serif);
-            font-size: 2rem;
-            color: var(--primary);
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #fff;
             margin: 6px 0 4px;
             letter-spacing: 1px;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px rgba(255,140,0,0.3);
         }
         .header .sub {
-            font-size: 1rem;
-            color: #6b4e2d;
-            font-weight: 500;
+            font-size: 1.1rem;
+            color: var(--accent);
+            font-weight: 600;
         }
         .header .meta {
             font-size: 0.9rem;
-            color: #8b7355;
-            margin-top: 2px;
+            color: #aaa;
+            margin-top: 6px;
+            font-style: italic;
         }
 
-        /* SECTION */
+        /* Section */
         .section-title {
-            font-family: var(--serif);
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             font-weight: 700;
-            color: var(--primary);
-            margin: 28px 0 16px;
-            padding-left: 16px;
-            border-left: 5px solid var(--accent);
+            color: var(--accent);
+            margin: 32px 0 18px;
+            padding-left: 18px;
+            border-left: 6px solid var(--accent);
             display: flex;
             align-items: center;
             gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
         .section-title .dot {
-            display: inline-block;
             width: 10px;
             height: 10px;
             background: var(--accent);
-            border-radius: 50%;
-            flex-shrink: 0;
+            border-radius: 2px;
+            transform: rotate(45deg);
         }
         .section-points {
             font-size: 0.9rem;
             font-weight: 400;
-            color: #8b6914;
+            color: #ccc;
             margin-left: 6px;
+            text-transform: none;
+            letter-spacing: 0;
         }
 
-        /* CARD */
+        /* Card */
         .card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
+            background: var(--card-bg);
+            border: 1px solid #2a2a2a;
+            border-radius: var(--radius);
             padding: 20px 22px;
-            margin-bottom: 16px;
-            box-shadow: var(--shadow);
-            transition: all 0.2s;
+            margin-bottom: 18px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+            transition: all var(--transition);
             position: relative;
+            backdrop-filter: blur(2px);
         }
         .card:hover {
-            box-shadow: 0 6px 28px rgba(0, 0, 0, 0.12);
-            border-color: #c8a45c;
+            border-color: #555;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 8px rgba(255,140,0,0.2);
         }
         .card.answered-correct {
             border-left: 5px solid var(--correct);
-            background: #f1f8e9;
         }
         .card.answered-wrong {
             border-left: 5px solid var(--wrong);
-            background: #fef1f1;
         }
         .card .q-num {
             font-weight: 700;
             color: var(--accent);
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             display: inline-block;
-            background: #fdf3dc;
-            padding: 3px 12px;
-            border-radius: 14px;
-            margin-bottom: 8px;
+            background: #2a1f0a;
+            padding: 3px 14px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
         }
         .card .q-text {
             font-weight: 600;
-            font-size: 1.02rem;
+            font-size: 1rem;
             margin-bottom: 12px;
-            color: #2c1f0c;
+            color: #eee;
         }
         .card .q-source {
             font-style: italic;
             font-size: 0.85rem;
-            color: #8b7355;
-            margin-bottom: 10px;
-            padding: 6px 12px;
-            background: #fdf9f0;
+            color: #aaa;
+            margin-bottom: 12px;
+            padding: 8px 14px;
+            background: #262626;
             border-radius: 6px;
-            border-left: 3px solid #e0d3bc;
+            border-left: 3px solid #444;
         }
 
-        /* OPTIONS */
+        /* Options */
         .options {
             list-style: none;
             display: flex;
@@ -167,95 +187,97 @@
         .options li {
             display: flex;
             align-items: flex-start;
-            gap: 10px;
-            padding: 10px 14px;
+            gap: 12px;
+            padding: 12px 16px;
             border-radius: 8px;
             cursor: pointer;
-            border: 1.5px solid transparent;
-            transition: all 0.15s;
-            background: #fdfaf4;
+            border: 1.5px solid #2a2a2a;
+            transition: all var(--transition);
+            background: #1e1e1e;
             user-select: none;
         }
         .options li:hover {
-            background: #fef7e6;
-            border-color: #d4b87a;
+            background: #2c2c2c;
+            border-color: #555;
         }
         .options li.selected {
-            background: #fef3d6;
+            background: #332200;
             border-color: var(--accent);
-            font-weight: 600;
+            color: #fff;
+            font-weight: 500;
         }
         .options li.correct-answer {
-            background: #e8f5e9 !important;
+            background: #1e3b1e !important;
             border-color: #4caf50 !important;
-            color: #1b5e20 !important;
+            color: #c8e6c9 !important;
             font-weight: 600;
         }
         .options li.wrong-answer {
-            background: #ffebee !important;
+            background: #3b1e1e !important;
             border-color: #ef5350 !important;
-            color: #b71c1c !important;
+            color: #ffcdd2 !important;
         }
         .options input[type="radio"] {
             margin-top: 2px;
             accent-color: var(--accent);
-            width: 17px;
-            height: 17px;
+            width: 18px;
+            height: 18px;
             flex-shrink: 0;
             cursor: pointer;
         }
         .options label {
             cursor: pointer;
             flex: 1;
-            font-size: 0.98rem;
+            font-size: 0.95rem;
         }
 
-        /* TF table style */
+        /* TF items */
         .tf-items {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 8px;
         }
         .tf-item {
             display: flex;
             align-items: center;
             gap: 12px;
-            padding: 8px 12px;
+            padding: 10px 14px;
             border-radius: 8px;
-            background: #fdfaf4;
-            border: 1.5px solid transparent;
-            transition: all 0.15s;
-            cursor: pointer;
+            background: #1e1e1e;
+            border: 1.5px solid #2a2a2a;
+            transition: all var(--transition);
             user-select: none;
         }
         .tf-item:hover {
-            background: #fef7e6;
-            border-color: #d4b87a;
+            background: #2c2c2c;
+            border-color: #555;
         }
         .tf-item.selected-true {
-            background: #e8f5e9;
-            border-color: #4caf50;
+            background: #332200;
+            border-color: var(--accent);
         }
         .tf-item.selected-false {
-            background: #ffebee;
-            border-color: #ef5350;
+            background: #2a1f1f;
+            border-color: #885555;
         }
         .tf-item.correct-highlight {
-            background: #e8f5e9 !important;
+            background: #1e3b1e !important;
             border-color: #4caf50 !important;
         }
         .tf-item.incorrect-highlight {
-            background: #ffebee !important;
+            background: #3b1e1e !important;
             border-color: #ef5350 !important;
         }
         .tf-item .tf-label {
-            font-weight: 600;
+            font-weight: 700;
             min-width: 28px;
-            color: var(--primary);
+            color: var(--accent);
+            font-size: 0.9rem;
         }
         .tf-item .tf-text {
             flex: 1;
-            font-size: 0.95rem;
+            font-size: 0.93rem;
+            color: #ddd;
         }
         .tf-buttons {
             display: flex;
@@ -263,66 +285,72 @@
             flex-shrink: 0;
         }
         .tf-buttons button {
-            padding: 6px 16px;
-            border-radius: 16px;
-            border: 1.5px solid #ccc;
-            background: #fff;
+            padding: 6px 18px;
+            border-radius: 20px;
+            border: 1.5px solid #555;
+            background: #1a1a1a;
             cursor: pointer;
             font-weight: 600;
             font-size: 0.85rem;
-            transition: all 0.15s;
-            color: #555;
+            transition: all var(--transition);
+            color: #ccc;
+            letter-spacing: 0.5px;
         }
         .tf-buttons button:hover {
             border-color: #999;
-            color: #222;
+            color: #fff;
+            background: #2a2a2a;
         }
         .tf-buttons button.active-true {
-            background: #2e7d32;
-            color: #fff;
-            border-color: #2e7d32;
+            background: var(--accent);
+            color: #000;
+            border-color: var(--accent);
+            box-shadow: 0 0 10px rgba(255,140,0,0.4);
         }
         .tf-buttons button.active-false {
-            background: #c62828;
+            background: #555;
             color: #fff;
-            border-color: #c62828;
+            border-color: #777;
         }
 
-        /* BUTTONS */
+        /* Buttons */
         .btn-row {
             display: flex;
-            gap: 14px;
+            gap: 16px;
             flex-wrap: wrap;
             justify-content: center;
-            margin: 28px 0 18px;
+            margin: 32px 0 24px;
         }
         .btn {
-            padding: 13px 32px;
+            padding: 14px 36px;
             font-size: 1rem;
             font-weight: 700;
-            border-radius: 30px;
+            border-radius: 40px;
             border: none;
             cursor: pointer;
-            letter-spacing: 0.5px;
-            transition: all 0.2s;
-            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+            letter-spacing: 1px;
+            transition: all 0.25s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            text-transform: uppercase;
         }
         .btn-submit {
-            background: var(--primary);
-            color: #fff;
+            background: var(--accent);
+            color: #000;
+            border: 1px solid var(--accent);
         }
         .btn-submit:hover {
-            background: #3e2210;
+            background: #ffaa33;
+            box-shadow: 0 6px 25px rgba(255,140,0,0.7);
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
         }
         .btn-reset {
-            background: #fff;
-            color: var(--primary);
-            border: 2px solid var(--primary);
+            background: transparent;
+            color: #fff;
+            border: 2px solid #555;
         }
         .btn-reset:hover {
-            background: #fffbf0;
+            border-color: #fff;
+            background: #1a1a1a;
             transform: translateY(-2px);
         }
         .btn:disabled {
@@ -331,40 +359,34 @@
             pointer-events: none;
         }
 
-        /* RESULT */
+        /* Result */
         .result-box {
-            background: #fffef7;
+            background: #111;
             border: 2px solid var(--accent);
             border-radius: 16px;
-            padding: 24px 28px;
-            margin: 20px 0;
+            padding: 28px;
+            margin: 24px 0;
             text-align: center;
-            box-shadow: var(--shadow);
+            box-shadow: 0 0 30px rgba(255,140,0,0.2);
             display: none;
         }
         .result-box.show {
             display: block;
-            animation: fadeIn 0.4s ease;
+            animation: fadeIn 0.5s ease;
         }
         @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(16px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         .result-score {
-            font-size: 3rem;
+            font-size: 3.5rem;
             font-weight: 800;
             color: var(--accent);
-            font-family: var(--serif);
+            text-shadow: 0 0 15px rgba(255,140,0,0.6);
         }
         .result-detail {
             font-size: 1rem;
-            color: #5d4a2e;
+            color: #ccc;
             margin-top: 4px;
         }
         .result-breakdown {
@@ -372,436 +394,221 @@
             gap: 20px;
             justify-content: center;
             flex-wrap: wrap;
-            margin-top: 12px;
-            font-size: 0.9rem;
-            color: #6b4e2d;
+            margin-top: 14px;
+            font-size: 0.95rem;
+            color: #ddd;
         }
         .result-breakdown span {
-            background: #fdf3dc;
-            padding: 4px 14px;
-            border-radius: 14px;
+            background: #1e1e1e;
+            padding: 6px 18px;
+            border-radius: 20px;
+            border: 1px solid #333;
         }
 
-        /* ESSAY */
+        /* Essay textarea */
         .essay-card {
-            background: #fffef7;
-            border: 1px dashed #c8a45c;
-            border-radius: 12px;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: var(--radius);
             padding: 18px 20px;
-            margin-bottom: 12px;
-            font-size: 0.93rem;
-            color: #4a3820;
+            margin-bottom: 16px;
         }
         .essay-card h4 {
-            color: var(--primary);
-            margin-bottom: 6px;
+            color: var(--accent);
+            margin-bottom: 10px;
+            font-size: 1.05rem;
         }
-        .essay-answer {
-            background: #fdf9f0;
-            padding: 14px 18px;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            color: #5d4a2e;
-            margin-top: 8px;
+        .essay-card .q-essay-text {
+            color: #ddd;
             white-space: pre-line;
-            line-height: 1.7;
-            border-left: 3px solid #b8860b;
+            margin-bottom: 14px;
+            font-size: 0.95rem;
+        }
+        .essay-card textarea {
+            width: 100%;
+            background: #0d0d0d;
+            border: 1px solid #444;
+            border-radius: 8px;
+            color: #eee;
+            padding: 14px;
+            font-size: 0.9rem;
+            resize: vertical;
+            font-family: inherit;
+            min-height: 120px;
+        }
+        .essay-card textarea:focus {
+            border-color: var(--accent);
+            outline: none;
+            box-shadow: 0 0 8px rgba(255,140,0,0.3);
         }
 
-        /* FOOTER */
         .footer {
             text-align: center;
             font-size: 0.8rem;
-            color: #ab9377;
-            margin-top: 36px;
+            color: #666;
+            margin-top: 40px;
             padding-top: 16px;
-            border-top: 1px solid #e0d3bc;
+            border-top: 1px solid #222;
         }
-
-        /* RESPONSIVE */
         @media (max-width: 600px) {
             .container {
                 padding: 10px 10px 40px;
             }
             .header h1 {
-                font-size: 1.5rem;
-            }
-            .card {
-                padding: 14px 12px;
+                font-size: 1.6rem;
             }
             .btn {
-                padding: 10px 22px;
+                padding: 12px 24px;
                 font-size: 0.9rem;
-            }
-            .tf-buttons button {
-                padding: 5px 10px;
-                font-size: 0.78rem;
             }
         }
     </style>
 </head>
 <body>
-
     <div class="container">
         <!-- HEADER -->
         <div class="header">
-            <span class="badge">Năm học 2025 – 2026</span>
-            <h1>Ôn Tập Cuối Học Kỳ II</h1>
-            <p class="sub">Môn Lịch Sử 11</p>
-            <p class="meta">🔄 Mỗi lần tải lại trang, câu hỏi & đáp án được xáo trộn ngẫu nhiên</p>
+            <span class="badge">2025 – 2026</span>
+            <h1>Ôn tập cuối kỳ II</h1>
+            <p class="sub">Môn Lịch sử 11</p>
+            <p class="meta">🔄 Tự động xáo trộn câu hỏi & đáp án mỗi lần tải lại trang</p>
         </div>
 
-        <!-- FORM -->
         <form id="quizForm" autocomplete="off">
-
-            <!-- PHẦN I: Trắc nghiệm nhiều lựa chọn -->
+            <!-- PHẦN I -->
             <div class="section-title">
-                <span class="dot"></span> PHẦN I: Trắc nghiệm nhiều phương án lựa chọn
-                <span class="section-points">(Câu 1–20 · 4.0 điểm · mỗi câu 0.2đ)</span>
+                <span class="dot"></span> Phần I: Trắc nghiệm nhiều lựa chọn
+                <span class="section-points">(20 câu · 4.0 điểm)</span>
             </div>
             <div id="part1-container"></div>
 
-            <!-- PHẦN II: Trắc nghiệm Đúng/Sai -->
+            <!-- PHẦN II -->
             <div class="section-title">
-                <span class="dot"></span> PHẦN II: Trắc nghiệm Đúng / Sai
-                <span class="section-points">(Câu 21–26 · 3.0 điểm · mỗi câu 0.5đ)</span>
+                <span class="dot"></span> Phần II: Trắc nghiệm Đúng / Sai
+                <span class="section-points">(6 câu · 3.0 điểm · mỗi câu 0.5đ)</span>
             </div>
             <div id="part2-container"></div>
 
-            <!-- PHẦN III: Tự luận (tham khảo) -->
+            <!-- PHẦN III: Tự luận -->
             <div class="section-title">
-                <span class="dot"></span> PHẦN III: Tự luận
-                <span class="section-points">(3.0 điểm · tham khảo, không chấm tự động)</span>
+                <span class="dot"></span> Phần III: Tự luận
+                <span class="section-points">(3.0 điểm · không chấm tự động)</span>
             </div>
             <div id="part3-container"></div>
 
-            <!-- BUTTONS -->
             <div class="btn-row">
-                <button type="button" class="btn btn-submit" id="btnSubmit">📝 Nộp bài & Chấm điểm</button>
-                <button type="button" class="btn btn-reset" id="btnReset">🔄 Làm lại (xáo trộn lại)</button>
+                <button type="button" class="btn btn-submit" id="btnSubmit">⚡ Nộp bài & Chấm điểm</button>
+                <button type="button" class="btn btn-reset" id="btnReset">🔄 Làm lại (xáo trộn mới)</button>
             </div>
         </form>
 
         <!-- KẾT QUẢ -->
         <div class="result-box" id="resultBox">
             <div class="result-score" id="resultScore">0.0</div>
-            <div class="result-detail">/ 7.0 điểm (Phần trắc nghiệm)</div>
+            <div class="result-detail">/ 7.0 điểm (phần trắc nghiệm)</div>
             <div class="result-breakdown">
-                <span>✅ Phần I: <strong id="score1">0.0</strong> / 4.0</span>
-                <span>✅ Phần II: <strong id="score2">0.0</strong> / 3.0</span>
+                <span>📌 Phần I: <strong id="score1">0.00</strong> / 4.00</span>
+                <span>📌 Phần II: <strong id="score2">0.00</strong> / 3.00</span>
             </div>
-            <p style="margin-top:10px;font-size:0.85rem;color:#8b6914;">📌 Phần tự luận (3đ) không tính vào điểm tự động. Hãy tự đối chiếu đáp án gợi ý bên dưới.</p>
+            <p style="margin-top:12px; font-size:0.85rem; color:#aaa;">✍️ Phần tự luận (3đ) không tính vào điểm hiển thị.</p>
         </div>
-
         <div class="footer">
-            ⚡ Trang ôn tập tự động xáo trộn · Giữ nguyên nội dung · Chấm điểm tức thì
+            ⚡ Giao diện lấy cảm hứng từ McLaren P1 & Porsche 918 Spyder
         </div>
     </div>
 
     <script>
         (function() {
-            // ==================== DỮ LIỆU CÂU HỎI ====================
+            // ==================== DỮ LIỆU CÂU HỎI (đáp án chuẩn) ====================
+            // Phần I: 20 câu, đáp án đúng là chỉ số option (0=A,1=B,2=C,3=D)
+            const questionsMCQ_raw = [
+                { id:1, text:"Nửa sau thế kỷ XIX, Xiêm tiến hành công cuộc cải cách trong hoàn cảnh nào?",
+                  options:["A. Khủng hoảng kinh tế, xã hội, chính trị nghiêm trọng.","B. Nguy cơ bị thực dân phương Tây biến thành thuộc địa.","C. Những mâu thuẫn xã hội, giai cấp diễn ra hết sức gay gắt.","D. Đất nước bị chia cắt thành nhiều tiểu quốc đối địch."], answerIndex:1 },
+                { id:2, text:"Sau khi giành độc lập, tình hình kinh tế các nước Đông Nam Á như thế nào?",
+                  options:["A. Phát triển rất mạnh mẽ.","B. Nghèo nàn và lạc hậu.","C. Công nghiệp phát triển.","D. Phát triển thương nghiệp."], answerIndex:1 },
+                { id:3, text:"Sau khi giành độc lập, quá trình tái thiết đất nước của các quốc gia Đông Nam Á đã đạt kết quả nào sau đây?",
+                  options:["A. Phát triển rất nhanh.","B. Lệ thuộc phương Tây.","C. Kinh tế nhiều hạn chế.","D. Cơ sở hạ tầng còn thấp."], answerIndex:0 },
+                { id:4, text:"Cuộc kháng chiến nào trong lịch sử Việt Nam đã mở ra thời kỳ độc lập tự chủ lâu dài cho dân tộc?",
+                  options:["A. Kháng chiến chống quân Nam Hán năm 938.","B. Kháng chiến chống Tống thời Tiền Lê năm 981.","C. Kháng chiến chống Tống thời Lý năm 1077.","D. Khởi nghĩa Lam Sơn từ năm 1417 đến 1427."], answerIndex:0 },
+                { id:5, text:"Trong lịch sử chống giặc ngoại xâm của dân tộc Việt Nam đến trước Cách mạng tháng Tám năm 1945, cuộc kháng chiến nào sau đây <b>không</b> giành được thắng lợi?",
+                  options:["A. Kháng chiến chống quân Minh xâm lược của nhà Hồ.","B. Kháng chiến chống quân Thanh của Quang Trung.","C. Kháng chiến chống quân Mông - Nguyên của nhà Trần.","D. Kháng chiến chống quân Nam Hán của Ngô Quyền."], answerIndex:0 },
+                { id:6, text:"“Đời vua Thái Tổ, Thái Tông / Thóc lúa đầy đồng, trâu chẳng buồn ăn” - Hai câu thơ trên thể hiện điều gì?",
+                  options:["A. Nông nghiệp phát triển thịnh đạt.","B. Quyền lợi của nhân dân được bảo vệ.","C. Tình hình chính trị ổn định, ít mâu thuẫn.","D. Quyền lực tập trung vào tay nhà vua."], answerIndex:0 },
+                { id:7, text:"So với pháp luật nước ta hiện nay, bộ luật Hồng Đức có điểm tương đồng là gì?",
+                  options:["A. Bảo vệ phụ nữ, trẻ em.","B. Cấm giết mổ trâu, bò.","C. Bảo vệ giai cấp thống trị.","D. Các hình phạt nặng nề."], answerIndex:0 },
+                { id:8, text:"Cuộc cải cách của vua Minh Mạng (thế kỉ XIX) có ý nghĩa quan trọng nào sau đây?",
+                  options:["A. Xóa bỏ tình trạng “bế quan tỏa cảng” của đất nước.","B. Xóa bỏ tình trạng cát cứ của các thế lực phong kiến.","C. Đặt cơ sở cho sự phân chia hành chính hiện nay.","D. Hoàn thành thống nhất đất nước về mặt lãnh thổ."], answerIndex:2 },
+                { id:9, text:"Cuộc cải cách của vua Minh Mạng (nửa đầu thế kỉ XIX) và cuộc cải cách của vua Lê Thánh Tông (thế kỉ XV) có điểm giống nhau nào sau đây?",
+                  options:["A. Nâng cao vai trò quản lí của chính quyền ở trung ương.","B. Khuyến khích, tạo điều kiện cho ngoại thương phát triển.","C. Ưu tiên cho sự nghiệp thống nhất đất nước về lãnh thổ.","D. Chú trọng phát triển kinh tế, xã hội theo hướng hiện đại."], answerIndex:0 },
+                { id:10, text:"Cuộc cải cách của vua Minh Mạng (nửa đầu thế kỉ XIX) và cuộc cải cách của vua Lê Thánh Tông (thế kỉ XV) có điểm giống nhau nào sau đây?",
+                  options:["A. Khuyến khích, tạo điều kiện cho ngoại thương phát triển.","B. Ưu tiên cho sự nghiệp thống nhất đất nước về lãnh thổ.","C. Chú trọng phát triển kinh tế, xã hội theo hướng hiện đại.","D. Tăng cường và tập trung quyền lực trong tay hoàng đế."], answerIndex:3 },
+                { id:11, text:"Cuộc cải cách của vua Minh Mạng (nửa đầu thế kỉ XIX) và cuộc cải cách của vua Lê Thánh Tông (thế kỉ XV) có điểm giống nhau nào sau đây?",
+                  options:["A. Khuyến khích, tạo điều kiện cho ngoại thương phát triển.","B. Tác động đến sự phát triển của đất nước trên nhiều mặt.","C. Ưu tiên cho sự nghiệp thống nhất đất nước về lãnh thổ.","D. Chú trọng phát triển kinh tế, xã hội theo hướng hiện đại."], answerIndex:1 },
+                { id:12, text:"Từ những chính sách cải cách của vua Lê Thánh Tông thế kỷ XV, hiện nay có thể rút ra bài học kinh nghiệm gì để xây dựng và bảo vệ Tổ quốc?",
+                  options:["A. Coi trọng giáo dục để đào tạo nhân tài cho đất nước.","B. Tập trung quyền lực vào tay người đứng đầu đất nước.","C. Thường xuyên tổ chức các cuộc duyệt binh, tập trận.","D. Đưa thanh niên sang các nước để học tập và rèn luyện."], answerIndex:0 },
+                { id:13, text:"Nhận định Lê Thánh Tông là “minh quân, hùng tài đại lược” là đúng hay sai, vì sao?",
+                  options:["A. Đúng, vì những thành tựu mà đất nước ta đạt được dưới sự cai trị của ông.","B. Đúng, vì vua Lê Thánh Tông đã giải oan cho Nguyễn Trãi sau khi lên ngôi.","C. Sai, vì trong thời gian ở ngôi vua ông cũng đã phạm nhiều sai lầm rất lớn.","D. Sai, vì sau khi Ông mất không lâu, nhà Lê sơ rơi vào tình trạng khủng hoảng."], answerIndex:0 },
+                { id:14, text:"Việc tìm hiểu và đánh giá đúng những cải cách của Lê Thánh Tông giúp học sinh ngày nay hình thành thái độ nào sau đây?",
+                  options:["A. Tự hào và trân trọng những giá trị cải cách tiến bộ trong lịch sử dân tộc.","B. Cho rằng các cải cách trong lịch sử không còn giá trị hiện nay.","C. Chỉ quan tâm đến các thành tựu quân sự của đất nước.","D. Phủ nhận vai trò của các vị vua trong lịch sử Việt Nam."], answerIndex:0 },
+                { id:15, text:"Từ những cải cách của Lê Thánh Tông ở thế kỷ XV, bài học nào sau đây có ý nghĩa thiết thực nhất trong việc xây dựng bộ máy nhà nước hiện nay?",
+                  options:["A. Tăng cường quyền lực tuyệt đối cho người đứng đầu.","B. Thiết lập cơ chế kiểm soát quyền lực giữa các cơ quan nhà nước.","C. Duy trì chế độ thi cử Nho học như thời phong kiến.","D. Tập trung phát triển quân sự thay vì kinh tế."], answerIndex:1 },
+                { id:16, text:"Một trong những đóng góp to lớn của vua Minh Mạng (1820 – 1840) đối với lịch sử dân tộc Việt Nam là gì?",
+                  options:["A. Bảo vệ chủ quyền đối với quần đảo Hoàng Sa và Trường Sa.","B. Đã xây dựng Việt Nam thành cường quốc số một ở Châu Á.","C. Tạo điều kiện cho giáo dục Nho học và chữ Nôm phát triển.","D. Đã cho khôi phục và xây dựng mới hoàng thành Thăng Long."], answerIndex:0 },
+                { id:17, text:"Một trong những bài học rút ra từ cuộc cải cách của vua Minh Mạng (nửa đầu thế kỉ XIX) còn giá trị đến ngày nay là",
+                  options:["A. Xây dựng đạo đức công vụ cho đội ngũ cán bộ trong bộ máy quản lý nhà nước.","B. Tăng cường sức mạnh quân sự đối đầu với âm mưu của các nước Đông Nam Á.","C. Củng cố tính chuyên chế của nhà nước, đàn áp các thế lực có tư tưởng chống đối.","D. Tăng cường quyền lực cho chính quyền trung ương để hạn chế cát cứ địa phương."], answerIndex:0 },
+                { id:18, text:"Cuộc cải cách của vua Minh Mạng (nửa đầu thế kỉ XIX) và cuộc cải cách của vua Lê Thánh Tông (thế kỉ XV) có điểm <b>khác biệt</b> nào sau đây?",
+                  options:["A. Thành lập lục Bộ để giúp việc cho nhà vua.","B. Tăng cường quyền lực tuyệt đối của nhà vua.","C. Củng cố chế độ quân chủ chuyên chế tập quyền.","D. Chia cả nước thành 30 tỉnh và phủ Thừa Thiên."], answerIndex:3 },
+                { id:19, text:"Biển Đông có vị trí chiến lược quan trọng trong giao thông hàng hải quốc tế vì",
+                  options:["A. Là tuyến đường biển duy nhất trên thế giới.","B. Tập trung nhiều tuyến đường biển chiến lược.","C. Ít có sự hoạt động của áp thất nhiệt đới, bão.","D. Bị nhiều cường quốc lớn chi phối, khống chế."], answerIndex:1 },
+                { id:20, text:"Nội dung nào sau đây phản ánh đúng về tầm quan trọng chiến lược của Biển Đông đối với sự phát triển kinh tế Việt Nam?",
+                  options:["A. Hệ thống đảo, quần đảo trên Biển Đông chỉ thuận lợi để đầu tư và phát triển du lịch.","B. Việt Nam được đánh giá là quốc gia có lợi thế và tiềm năng to lớn về tài nguyên biển.","C. Vùng biển rộng lớn với nhiều hòn đảo là không gian trọng yếu để phát triển văn hóa.","D. Biển đảo là nguồn cung cấp lương thực chủ yếu cho cuộc sống của nhân dân Việt Nam."], answerIndex:1 }
+            ];
 
-            // PHẦN I: 20 câu trắc nghiệm 1 đáp án (Câu 1-20)
-            const questionsMCQ_raw = [{
-                id: 1,
-                text: "Nửa sau thế kỷ XIX, Xiêm tiến hành công cuộc cải cách trong hoàn cảnh nào?",
-                options: [
-                    "A. Khủng hoảng kinh tế, xã hội, chính trị nghiêm trọng.",
-                    "B. Nguy cơ bị thực dân phương Tây biến thành thuộc địa.",
-                    "C. Những mâu thuẫn xã hội, giai cấp diễn ra hết sức gay gắt.",
-                    "D. Đất nước bị chia cắt thành nhiều tiểu quốc đối địch."
-                ],
-                answerIndex: 1
-            }, {
-                id: 2,
-                text: "Sau khi giành độc lập, tình hình kinh tế các nước Đông Nam Á như thế nào?",
-                options: [
-                    "A. Phát triển rất mạnh mẽ.",
-                    "B. Nghèo nàn và lạc hậu.",
-                    "C. Công nghiệp phát triển.",
-                    "D. Phát triển thương nghiệp."
-                ],
-                answerIndex: 1
-            }, {
-                id: 3,
-                text: "Sau khi giành độc lập, quá trình tái thiết đất nước của các quốc gia Đông Nam Á đã đạt kết quả nào sau đây?",
-                options: [
-                    "A. Phát triển rất nhanh.",
-                    "B. Lệ thuộc phương Tây.",
-                    "C. Kinh tế nhiều hạn chế.",
-                    "D. Cơ sở hạ tầng còn thấp."
-                ],
-                answerIndex: 2
-            }, {
-                id: 4,
-                text: "Cuộc kháng chiến nào trong lịch sử Việt Nam đã mở ra thời kỳ độc lập tự chủ lâu dài cho dân tộc?",
-                options: [
-                    "A. Kháng chiến chống quân Nam Hán năm 938.",
-                    "B. Kháng chiến chống Tống thời Tiền Lê năm 981.",
-                    "C. Kháng chiến chống Tống thời Lý năm 1077.",
-                    "D. Khởi nghĩa Lam Sơn từ năm 1417 đến 1427."
-                ],
-                answerIndex: 0
-            }, {
-                id: 5,
-                text: "Trong lịch sử chống giặc ngoại xâm của dân tộc Việt Nam đến trước Cách mạng tháng Tám năm 1945, cuộc kháng chiến nào sau đây <b>không</b> giành được thắng lợi?",
-                options: [
-                    "A. Kháng chiến chống quân Minh xâm lược của nhà Hồ.",
-                    "B. Kháng chiến chống quân Thanh của Quang Trung.",
-                    "C. Kháng chiến chống quân Mông - Nguyên của nhà Trần.",
-                    "D. Kháng chiến chống quân Nam Hán của Ngô Quyền."
-                ],
-                answerIndex: 0
-            }, {
-                id: 6,
-                text: "“Đời vua Thái Tổ, Thái Tông / Thóc lúa đầy đồng, trâu chẳng buồn ăn” - Hai câu thơ trên thể hiện điều gì?",
-                options: [
-                    "A. Nông nghiệp phát triển thịnh đạt.",
-                    "B. Quyền lợi của nhân dân được bảo vệ.",
-                    "C. Tình hình chính trị ổn định, ít mâu thuẫn.",
-                    "D. Quyền lực tập trung vào tay nhà vua."
-                ],
-                answerIndex: 0
-            }, {
-                id: 7,
-                text: "So với pháp luật nước ta hiện nay, bộ luật Hồng Đức có điểm tương đồng là gì?",
-                options: [
-                    "A. Bảo vệ phụ nữ, trẻ em.",
-                    "B. Cấm giết mổ trâu, bò.",
-                    "C. Bảo vệ giai cấp thống trị.",
-                    "D. Các hình phạt nặng nề."
-                ],
-                answerIndex: 0
-            }, {
-                id: 8,
-                text: "Cuộc cải cách của vua Minh Mạng (thế kỉ XIX) có ý nghĩa quan trọng nào sau đây?",
-                options: [
-                    "A. Xóa bỏ tình trạng “bế quan tỏa cảng” của đất nước.",
-                    "B. Xóa bỏ tình trạng cát cứ của các thế lực phong kiến.",
-                    "C. Đặt cơ sở cho sự phân chia hành chính hiện nay.",
-                    "D. Hoàn thành thống nhất đất nước về mặt lãnh thổ."
-                ],
-                answerIndex: 2
-            }, {
-                id: 9,
-                text: "Cuộc cải cách của vua Minh Mạng (nửa đầu thế kỉ XIX) và cuộc cải cách của vua Lê Thánh Tông (thế kỉ XV) có điểm giống nhau nào sau đây?",
-                options: [
-                    "A. Nâng cao vai trò quản lí của chính quyền ở trung ương.",
-                    "B. Khuyến khích, tạo điều kiện cho ngoại thương phát triển.",
-                    "C. Ưu tiên cho sự nghiệp thống nhất đất nước về lãnh thổ.",
-                    "D. Chú trọng phát triển kinh tế, xã hội theo hướng hiện đại."
-                ],
-                answerIndex: 0
-            }, {
-                id: 10,
-                text: "Cuộc cải cách của vua Minh Mạng (nửa đầu thế kỉ XIX) và cuộc cải cách của vua Lê Thánh Tông (thế kỉ XV) có điểm giống nhau nào sau đây?",
-                options: [
-                    "A. Khuyến khích, tạo điều kiện cho ngoại thương phát triển.",
-                    "B. Ưu tiên cho sự nghiệp thống nhất đất nước về lãnh thổ.",
-                    "C. Chú trọng phát triển kinh tế, xã hội theo hướng hiện đại.",
-                    "D. Tăng cường và tập trung quyền lực trong tay hoàng đế."
-                ],
-                answerIndex: 3
-            }, {
-                id: 11,
-                text: "Cuộc cải cách của vua Minh Mạng (nửa đầu thế kỉ XIX) và cuộc cải cách của vua Lê Thánh Tông (thế kỉ XV) có điểm giống nhau nào sau đây?",
-                options: [
-                    "A. Khuyến khích, tạo điều kiện cho ngoại thương phát triển.",
-                    "B. Tác động đến sự phát triển của đất nước trên nhiều mặt.",
-                    "C. Ưu tiên cho sự nghiệp thống nhất đất nước về lãnh thổ.",
-                    "D. Chú trọng phát triển kinh tế, xã hội theo hướng hiện đại."
-                ],
-                answerIndex: 1
-            }, {
-                id: 12,
-                text: "Từ những chính sách cải cách của vua Lê Thánh Tông thế kỷ XV, hiện nay có thể rút ra bài học kinh nghiệm gì để xây dựng và bảo vệ Tổ quốc?",
-                options: [
-                    "A. Coi trọng giáo dục để đào tạo nhân tài cho đất nước.",
-                    "B. Tập trung quyền lực vào tay người đứng đầu đất nước.",
-                    "C. Thường xuyên tổ chức các cuộc duyệt binh, tập trận.",
-                    "D. Đưa thanh niên sang các nước để học tập và rèn luyện."
-                ],
-                answerIndex: 0
-            }, {
-                id: 13,
-                text: "Nhận định Lê Thánh Tông là “minh quân, hùng tài đại lược” là đúng hay sai, vì sao?",
-                options: [
-                    "A. Đúng, vì những thành tựu mà đất nước ta đạt được dưới sự cai trị của ông.",
-                    "B. Đúng, vì vua Lê Thánh Tông đã giải oan cho Nguyễn Trãi sau khi lên ngôi.",
-                    "C. Sai, vì trong thời gian ở ngôi vua ông cũng đã phạm nhiều sai lầm rất lớn.",
-                    "D. Sai, vì sau khi Ông mất không lâu, nhà Lê sơ rơi vào tình trạng khủng hoảng."
-                ],
-                answerIndex: 0
-            }, {
-                id: 14,
-                text: "Việc tìm hiểu và đánh giá đúng những cải cách của Lê Thánh Tông giúp học sinh ngày nay hình thành thái độ nào sau đây?",
-                options: [
-                    "A. Tự hào và trân trọng những giá trị cải cách tiến bộ trong lịch sử dân tộc.",
-                    "B. Cho rằng các cải cách trong lịch sử không còn giá trị hiện nay.",
-                    "C. Chỉ quan tâm đến các thành tựu quân sự của đất nước.",
-                    "D. Phủ nhận vai trò của các vị vua trong lịch sử Việt Nam."
-                ],
-                answerIndex: 0
-            }, {
-                id: 15,
-                text: "Từ những cải cách của Lê Thánh Tông ở thế kỷ XV, bài học nào sau đây có ý nghĩa thiết thực nhất trong việc xây dựng bộ máy nhà nước hiện nay?",
-                options: [
-                    "A. Tăng cường quyền lực tuyệt đối cho người đứng đầu.",
-                    "B. Thiết lập cơ chế kiểm soát quyền lực giữa các cơ quan nhà nước.",
-                    "C. Duy trì chế độ thi cử Nho học như thời phong kiến.",
-                    "D. Tập trung phát triển quân sự thay vì kinh tế."
-                ],
-                answerIndex: 1
-            }, {
-                id: 16,
-                text: "Một trong những đóng góp to lớn của vua Minh Mạng (1820 – 1840) đối với lịch sử dân tộc Việt Nam là gì?",
-                options: [
-                    "A. Bảo vệ chủ quyền đối với quần đảo Hoàng Sa và Trường Sa.",
-                    "B. Đã xây dựng Việt Nam thành cường quốc số một ở Châu Á.",
-                    "C. Tạo điều kiện cho giáo dục Nho học và chữ Nôm phát triển.",
-                    "D. Đã cho khôi phục và xây dựng mới hoàng thành Thăng Long."
-                ],
-                answerIndex: 0
-            }, {
-                id: 17,
-                text: "Một trong những bài học rút ra từ cuộc cải cách của vua Minh Mạng (nửa đầu thế kỉ XIX) còn giá trị đến ngày nay là",
-                options: [
-                    "A. Xây dựng đạo đức công vụ cho đội ngũ cán bộ trong bộ máy quản lý nhà nước.",
-                    "B. Tăng cường sức mạnh quân sự đối đầu với âm mưu của các nước Đông Nam Á.",
-                    "C. Củng cố tính chuyên chế của nhà nước, đàn áp các thế lực có tư tưởng chống đối.",
-                    "D. Tăng cường quyền lực cho chính quyền trung ương để hạn chế cát cứ địa phương."
-                ],
-                answerIndex: 0
-            }, {
-                id: 18,
-                text: "Cuộc cải cách của vua Minh Mạng (nửa đầu thế kỉ XIX) và cuộc cải cách của vua Lê Thánh Tông (thế kỉ XV) có điểm <b>khác biệt</b> nào sau đây?",
-                options: [
-                    "A. Thành lập lục Bộ để giúp việc cho nhà vua.",
-                    "B. Tăng cường quyền lực tuyệt đối của nhà vua.",
-                    "C. Củng cố chế độ quân chủ chuyên chế tập quyền.",
-                    "D. Chia cả nước thành 30 tỉnh và phủ Thừa Thiên."
-                ],
-                answerIndex: 3
-            }, {
-                id: 19,
-                text: "Biển Đông có vị trí chiến lược quan trọng trong giao thông hàng hải quốc tế vì",
-                options: [
-                    "A. Là tuyến đường biển duy nhất trên thế giới.",
-                    "B. Tập trung nhiều tuyến đường biển chiến lược.",
-                    "C. Ít có sự hoạt động của áp thất nhiệt đới, bão.",
-                    "D. Bị nhiều cường quốc lớn chi phối, khống chế."
-                ],
-                answerIndex: 1
-            }, {
-                id: 20,
-                text: "Nội dung nào sau đây phản ánh đúng về tầm quan trọng chiến lược của Biển Đông đối với sự phát triển kinh tế Việt Nam?",
-                options: [
-                    "A. Hệ thống đảo, quần đảo trên Biển Đông chỉ thuận lợi để đầu tư và phát triển du lịch.",
-                    "B. Việt Nam được đánh giá là quốc gia có lợi thế và tiềm năng to lớn về tài nguyên biển.",
-                    "C. Vùng biển rộng lớn với nhiều hòn đảo là không gian trọng yếu để phát triển văn hóa.",
-                    "D. Biển đảo là nguồn cung cấp lương thực chủ yếu cho cuộc sống của nhân dân Việt Nam."
-                ],
-                answerIndex: 1
-            }];
+            // Phần II: 6 câu, mỗi câu 4 ý Đ/S (đáp án chuẩn)
+            const questionsTF_raw = [
+                { id:21, text:"Đọc đoạn tư liệu sau đây:", source:"“Cuộc khởi nghĩa Tây Sơn là cuộc nông dân khởi nghĩa duy nhất... đánh tan quân xâm lược Xiêm và Thanh...” (Phan Huy Lê)", items:[
+                    {text:"Khởi nghĩa Tây Sơn là cuộc khởi nghĩa nông dân duy nhất trong thời phong kiến Việt Nam.", answer:false},
+                    {text:"Khởi nghĩa Tây Sơn đánh tan quân Xiêm và quân Tống.", answer:false},
+                    {text:"Khởi nghĩa Tây Sơn đã không lật đổ được nền thống trị của các tập đoàn phong kiến phản động.", answer:false},
+                    {text:"Chiến thắng của cuộc khởi nghĩa Tây Sơn đã kết thúc tình trạng phân chia đất nước.", answer:true}
+                ]},
+                { id:22, text:"Đọc đoạn tư liệu sau đây:", source:"“Năm 1477, Lê Thánh Tông ban hành chế độ quân điền... Vua trở thành người chủ lớn nhất...” (Phan Huy Lê)", items:[
+                    {text:"Chế độ quân điền mà vua Lê Thánh Tông ban hành có điểm tích cực là đảm bảo cho người dân có ruộng đất để cày cấy, canh tác.", answer:true},
+                    {text:"Với chính sách quân điền, nhà nước Lê sơ trở thành thế lực địa chủ tối cao, làng xã biến thành đơn vị thay mặt nhà nước quản lý ruộng đất.", answer:true},
+                    {text:"Đoạn trích cung cấp thông tin về một số biện pháp cải cách của vua Lê Thánh Tông trên lĩnh vực kinh tế.", answer:true},
+                    {text:"Trong bối cảnh lịch sử lúc bấy giờ, chính sách quân điền gây ra nhiều hệ quả tiêu cực hơn là tích cực.", answer:false}
+                ]},
+                { id:23, text:"Đọc đoạn tư liệu sau đây:", source:"“Năm 1397, Hồ Quý Ly cho xây dựng thành Tây Đô... Năm 1405, nhà Hồ cho quân đóng cọc gỗ...” (SGK Lịch sử 11, Cánh Diều)", items:[
+                    {text:"Tư liệu đề cập đến nội dung trong cải cách về mặt quân sự của Hồ Quý Ly.", answer:true},
+                    {text:"Cải cách đã góp phần tăng cường hệ thống phòng thủ và sức mạnh quân sự.", answer:true},
+                    {text:"Trong cải cách, Hồ Quý Ly chú trọng yếu tố sức mạnh chiến tranh nhân dân.", answer:false},
+                    {text:"Nhờ cải cách quân sự, nhà Hồ đã đủ tiềm lực để kháng chiến chống Minh.", answer:false}
+                ]},
+                { id:24, text:"Đọc đoạn tư liệu sau đây:", source:"“Về quân sự: quần đảo Hoàng Sa và quần đảo Trường Sa có vị trí chiến lược...” (SGK Lịch sử 11, Chân trời sáng tạo)", items:[
+                    {text:"Tư liệu nói về vị trí chiến lược của Hoàng Sa và Trường Sa về quân sự.", answer:true},
+                    {text:"Việt Nam đã sử dụng hai quần đảo để kiểm soát và khống chế biển Đông.", answer:false},
+                    {text:"Hoàng Sa và Trường Sa là tuyến phòng thủ từ sớm từ xa của Việt Nam.", answer:true},
+                    {text:"Từ sau năm 1975, Việt Nam hoàn toàn kiểm soát và làm chủ hai quần đảo.", answer:false}
+                ]},
+                { id:25, text:"Đọc đoạn tư liệu sau đây:", source:"“Hiệu quả cải cách hành chính của Minh Mạng là đã tăng cường được tính thống nhất quốc gia... Nhưng bị hạn chế...” (Văn Tạo)", items:[
+                    {text:"Đoạn tư liệu phản ánh tác động tích cực và hạn chế trong cải cách của vua Minh Mạng trên lĩnh vực hành chính.", answer:true},
+                    {text:"Một trong những hiệu quả tích cực trong cải cách của vua Minh Mạng là tạo dựng được mối quan hệ tốt đẹp với bên ngoài, củng cố khối đại đoàn kết dân tộc.", answer:false},
+                    {text:"Cải cách của vua Minh Mạng đã thống nhất các đơn vị hành chính địa phương trong cả nước, thông qua đó hoàn thành thống nhất đất nước về mặt hành chính.", answer:true},
+                    {text:"Cải cách của vua Minh Mạng đã góp phần ổn định tình hình đất nước nhưng không tạo được động lực thúc đẩy sự phát triển mạnh mẽ của kinh tế, chính trị đất nước.", answer:true}
+                ]},
+                { id:26, text:"Đọc đoạn tư liệu sau đây:", source:"“[Năm 1488] Tháng 9, xuống chiếu rằng: Từ nay, các quan phủ, huyện... không được cả hai cùng làm để trừ mối tệ bè phái hùa nhau.” (SGK Lịch sử 11, Cánh Diều)", items:[
+                    {text:"Tư liệu đang nói về bản chiếu chỉ được vua Lê Thái Tổ ban hành năm 1488.", answer:false},
+                    {text:"Mục đích của bản chiếu là để ngăn chặn việc kết bè, kết phái làm hại nhân dân.", answer:true},
+                    {text:"Đây là một trong những cơ sở để nhà Nguyễn sau này đặt ra chế độ “hồi tị”.", answer:true},
+                    {text:"Đây là một trong những nội dung cải cách của vua Lê Thánh Tông thời Lê Sơ.", answer:true}
+                ]}
+            ];
 
-            // PHẦN II: 6 câu Đúng/Sai (Câu 21-26), mỗi câu 4 ý
-            const questionsTF_raw = [{
-                id: 21,
-                text: "Đọc đoạn tư liệu sau đây:",
-                source: "“Cuộc khởi nghĩa Tây Sơn là cuộc nông dân khởi nghĩa duy nhất trong thời phong kiến Việt Nam đã đánh bại kẻ thù trong và ngoài nước (…). Phong trào đã lật đổ nền thống trị của các tập đoàn phong kiến phản động, kết thúc tình trạng phân chia đất nước kéo dài trên hai thế kỉ, đánh tan quân xâm lược Xiêm và Thanh, đặt cơ sở cho công cuộc khôi phục quốc gia thống nhất sau này”. (Phan Huy Lê)",
-                items: [
-                    { text: "Khởi nghĩa Tây Sơn là cuộc khởi nghĩa nông dân duy nhất trong thời phong kiến Việt Nam.",
-                        answer: true },
-                    { text: "Khởi nghĩa Tây Sơn đánh tan quân Xiêm và quân Tống.", answer: false },
-                    { text: "Khởi nghĩa Tây Sơn đã không lật đổ được nền thống trị của các tập đoàn phong kiến phản động.",
-                        answer: false },
-                    { text: "Chiến thắng của cuộc khởi nghĩa Tây Sơn đã kết thúc tình trạng phân chia đất nước.",
-                        answer: true }
-                ]
-            }, {
-                id: 22,
-                text: "Đọc đoạn tư liệu sau đây:",
-                source: "“Năm 1477, Lê Thánh Tông ban hành chế độ quân điền, chia ruộng đất công làng xã cho người dân... Vua trở thành người chủ lớn nhất trong cả nước và nông dân làng xã trở thành tá điền của nhà nước...” (Phan Huy Lê)",
-                items: [
-                    { text: "Chế độ quân điền mà vua Lê Thánh Tông ban hành có điểm tích cực là đảm bảo cho người dân có ruộng đất để cày cấy, canh tác.",
-                        answer: true },
-                    { text: "Với chính sách quân điền, nhà nước Lê sơ trở thành thế lực địa chủ tối cao, làng xã biến thành đơn vị thay mặt nhà nước quản lý ruộng đất.",
-                        answer: true },
-                    { text: "Đoạn trích cung cấp thông tin về một số biện pháp cải cách của vua Lê Thánh Tông trên lĩnh vực kinh tế.",
-                        answer: true },
-                    { text: "Trong bối cảnh lịch sử lúc bấy giờ, chính sách quân điền gây ra nhiều hệ quả tiêu cực hơn là tích cực.",
-                        answer: false }
-                ]
-            }, {
-                id: 23,
-                text: "Đọc đoạn tư liệu sau đây:",
-                source: "“Năm 1397, Hồ Quý Ly cho xây dựng thành Tây Đô... Năm 1405, nhà Hồ cho quân đóng cọc gỗ lớn ở cửa biển... xây dựng hệ thống phòng thủ dài hàng trăm ki-lô-mét.” (SGK Lịch sử 11, Cánh Diều)",
-                items: [
-                    { text: "Tư liệu đề cập đến nội dung trong cải cách về mặt quân sự của Hồ Quý Ly.",
-                    answer: true },
-                    { text: "Cải cách đã góp phần tăng cường hệ thống phòng thủ và sức mạnh quân sự.",
-                    answer: true },
-                    { text: "Trong cải cách, Hồ Quý Ly chú trọng yếu tố sức mạnh chiến tranh nhân dân.",
-                        answer: true },
-                    { text: "Nhờ cải cách quân sự, nhà Hồ đã đủ tiềm lực để kháng chiến chống Minh.",
-                        answer: false }
-                ]
-            }, {
-                id: 24,
-                text: "Đọc đoạn tư liệu sau đây:",
-                source: "“Về quân sự: quần đảo Hoàng Sa và quần đảo Trường Sa có vị trí chiến lược, có thể dùng để kiểm soát các tuyến hàng hải qua lại Biển Đông...” (SGK Lịch sử 11, Chân trời sáng tạo)",
-                items: [
-                    { text: "Tư liệu nói về vị trí chiến lược của Hoàng Sa và Trường Sa về quân sự.",
-                        answer: true },
-                    { text: "Việt Nam đã sử dụng hai quần đảo để kiểm soát và khống chế biển Đông.",
-                        answer: false },
-                    { text: "Hoàng Sa và Trường Sa là tuyến phòng thủ từ sớm từ xa của Việt Nam.", answer: true },
-                    { text: "Từ sau năm 1975, Việt Nam hoàn toàn kiểm soát và làm chủ hai quần đảo.",
-                        answer: false }
-                ]
-            }, {
-                id: 25,
-                text: "Đọc đoạn tư liệu sau đây:",
-                source: "“Hiệu quả cải cách hành chính của Minh Mạng là đã tăng cường được tính thống nhất quốc gia... Nhưng bị hạn chế và không tạo nên được sức mạnh kinh tế, chính trị...” (Văn Tạo)",
-                items: [
-                    { text: "Đoạn tư liệu phản ánh tác động tích cực và hạn chế trong cải cách của vua Minh Mạng trên lĩnh vực hành chính.",
-                        answer: true },
-                    { text: "Một trong những hiệu quả tích cực trong cải cách của vua Minh Mạng là tạo dựng được mối quan hệ tốt đẹp với bên ngoài, củng cố khối đại đoàn kết dân tộc.",
-                        answer: false },
-                    { text: "Cải cách của vua Minh Mạng đã thống nhất các đơn vị hành chính địa phương trong cả nước, thông qua đó hoàn thành thống nhất đất nước về mặt hành chính.",
-                        answer: true },
-                    { text: "Cải cách của vua Minh Mạng đã góp phần ổn định tình hình đất nước nhưng không tạo được động lực thúc đẩy sự phát triển mạnh mẽ của kinh tế, chính trị đất nước.",
-                        answer: true }
-                ]
-            }, {
-                id: 26,
-                text: "Đọc đoạn tư liệu sau đây:",
-                source: "“[Năm 1488] Tháng 9, xuống chiếu rằng: Từ nay, các quan phủ, huyện, châu xét đặt xã trưởng, hễ là anh em ruột... không được cả hai cùng làm để trừ mối tệ bè phái hùa nhau.” (SGK Lịch sử 11, Cánh Diều)",
-                items: [
-                    { text: "Tư liệu đang nói về bản chiếu chỉ được vua Lê Thái Tổ ban hành năm 1488.",
-                        answer: false },
-                    { text: "Mục đích của bản chiếu là để ngăn chặn việc kết bè, kết phái làm hại nhân dân.",
-                        answer: true },
-                    { text: "Đây là một trong những cơ sở để nhà Nguyễn sau này đặt ra chế độ “hồi tị”.",
-                        answer: true },
-                    { text: "Đây là một trong những nội dung cải cách của vua Lê Thánh Tông thời Lê Sơ.",
-                        answer: true }
-                ]
-            }];
-
-            // PHẦN III: Tự luận (chỉ hiển thị, không chấm)
-            const essayData = [{
-                id: 'cau1',
-                title: 'Câu 1 (1.5 điểm)',
-                question: 'a) Nội dung cuộc cải cách hành chính ở địa phương của vua Minh Mạng.\nb) Liên hệ cuộc cải cách hành chính của vua Minh Mạng với cuộc cải cách hành chính của Việt Nam hiện nay.',
-                answerHint: 'a) Nội dung:\n- 1831-1832: Xóa bỏ Bắc Thành, Gia Định Thành, chia cả nước thành 30 tỉnh và phủ Thừa Thiên, đặt dưới quản lí trực tiếp của triều đình trung ương.\n- Đứng đầu tỉnh: Tổng đốc, Tuần phủ. Giúp việc: Bố chính ty, Án sát ty.\n- Bên dưới: phủ, huyện/châu, tổng, xã được hoàn thiện. Bố trí chức quan căn cứ vào diện tích, dân số, ruộng đất, trình độ phát triển.\n- Quyền lực tập trung vào nhà vua, chế độ giám sát được tăng cường (Lục khoa, Giám sát ngự sử 16 đạo).\n- Vùng dân tộc thiểu số: thiết lập cấp tổng, đổi động/sách thành xã, bãi bỏ chế độ thổ quan, thực hiện chế độ Hồi tị.\n\nb) Liên hệ:\n- Vua Minh Mạng chia cả nước thành 30 tỉnh dựa trên diện tích, dân số và mức độ phát triển.\n- Hiện nay, Việt Nam kế thừa kinh nghiệm đó khi sắp xếp lại từ 63 tỉnh, thành xuống khoảng 34 đơn vị hành chính và xây dựng mô hình chính quyền địa phương hai cấp.\n- Chủ trương sáp nhập nhằm tinh gọn bộ máy, giảm chồng chéo, tiết kiệm chi phí, nâng cao hiệu quả quản lý và mở rộng không gian phát triển.\n- Cả hai cuộc cải cách đều cho thấy vai trò quan trọng của cải cách hành chính trong việc nâng cao hiệu lực quản lý và phát triển đất nước bền vững.'
-            }, {
-                id: 'cau2',
-                title: 'Câu 2 (1.5 điểm)',
-                question: 'Nội dung cải cách trên lĩnh vực kinh tế, xã hội của Hồ Quý Ly và triều Hồ ở thế kỉ XV. Nêu tác động của các chính sách hạn điền, hạn nô đối với xã hội đương thời.',
-                answerHint: '* Nội dung cải cách kinh tế, xã hội:\n- 1396: In và phát hành tiền giấy "Thông bảo hội sao", cấm và thu hết tiền đồng.\n- 1397: Ban hành chính sách hạn điền (hạn chế sở hữu ruộng đất quy mô lớn của tư nhân).\n- 1398: Lập sổ ruộng trên cả nước.\n- 1401: Ban hành chính sách hạn nô; kiểm soát hộ tịch.\n- 1402: Điều chỉnh thuế khóa, tăng thuế ruộng, hạ thuế bãi dâu, thu theo hạng đất.\n- Khác: Đặt chức quản lí chợ (Thị giám), thống nhất đơn vị đo lường, tổ chức khai hoang và di dân, mở rộng đường bộ - đường thủy, đặt kho "Thường bình".\n\n* Tác động của hạn điền, hạn nô:\n- Chính trị: Tập trung quyền lực cho triều đình, hạn chế quyền lực vương hầu, quý tộc, từng bước thiết lập nhà nước quân chủ quan liêu.\n- Xã hội: Giải quyết tình trạng cát cứ, nguy cơ chia cắt đất nước; giải phóng một phần nô tì.\n- Kinh tế: Tăng sở hữu ruộng đất của triều đình, tăng nguồn thu quốc gia; nô tì được giải phóng tham gia sản xuất, phát triển kinh tế - xã hội.'
-            }];
+            // Phần III: Tự luận (chỉ hiển thị câu hỏi + ô textarea, không gợi ý)
+            const essayData = [
+                { id:'cau1', title:'Câu 1 (1.5 điểm)', question:'a) Nội dung cuộc cải cách hành chính ở địa phương của vua Minh Mạng.\nb) Liên hệ cuộc cải cách hành chính của vua Minh Mạng với cuộc cải cách hành chính của Việt Nam hiện nay.' },
+                { id:'cau2', title:'Câu 2 (1.5 điểm)', question:'Nội dung cải cách trên lĩnh vực kinh tế, xã hội của Hồ Quý Ly và triều Hồ ở thế kỉ XV. Nêu tác động của các chính sách hạn điền, hạn nô đối với xã hội đương thời.' }
+            ];
 
             // ==================== HÀM TIỆN ÍCH ====================
             function shuffle(arr) {
@@ -813,43 +620,31 @@
                 return a;
             }
 
-            // Tạo bản sao đã xáo trộn cho mỗi lần load
             function getShuffledMCQ() {
-                const shuffled = shuffle(questionsMCQ_raw).map(q => {
-                    const indices = q.options.map((_, i) => i);
+                return shuffle(questionsMCQ_raw).map(q => {
+                    const indices = q.options.map((_,i)=>i);
                     const shuffledIndices = shuffle(indices);
-                    const newOptions = shuffledIndices.map(i => q.options[i]);
+                    const newOptions = shuffledIndices.map(i=>q.options[i]);
                     const newAnswerIndex = shuffledIndices.indexOf(q.answerIndex);
-                    return {
-                        ...q,
-                        options: newOptions,
-                        answerIndex: newAnswerIndex,
-                        originalId: q.id
-                    };
+                    return { ...q, options: newOptions, answerIndex: newAnswerIndex, originalId: q.id };
                 });
-                return shuffled;
             }
 
             function getShuffledTF() {
-                const shuffled = shuffle(questionsTF_raw).map(q => {
-                    const shuffledItems = shuffle(q.items.map((it, idx) => ({ ...it, origIdx: idx })));
-                    return {
-                        ...q,
-                        items: shuffledItems,
-                        originalId: q.id
-                    };
+                return shuffle(questionsTF_raw).map(q => {
+                    const shuffledItems = shuffle(q.items.map((it,idx)=>({...it, origIdx:idx})));
+                    return { ...q, items: shuffledItems, originalId: q.id };
                 });
-                return shuffled;
             }
 
             let currentMCQ = getShuffledMCQ();
             let currentTF = getShuffledTF();
 
-            // ==================== RENDER ====================
             const part1Container = document.getElementById('part1-container');
             const part2Container = document.getElementById('part2-container');
             const part3Container = document.getElementById('part3-container');
 
+            // ==================== RENDER ====================
             function renderMCQ() {
                 part1Container.innerHTML = '';
                 currentMCQ.forEach((q, idx) => {
@@ -859,7 +654,7 @@
                     card.dataset.type = 'mcq';
                     card.dataset.index = idx;
                     card.innerHTML = `
-                        <span class="q-num">Câu ${idx + 1} (ID gốc: ${q.originalId})</span>
+                        <span class="q-num">Câu ${idx+1} (ID gốc: ${q.originalId})</span>
                         <p class="q-text">${q.text}</p>
                         <ul class="options">
                             ${q.options.map((opt, oi) => `
@@ -870,13 +665,11 @@
                             `).join('')}
                         </ul>
                     `;
-                    // Click event trên mỗi <li>
                     const lis = card.querySelectorAll('.options li');
                     lis.forEach(li => {
                         li.addEventListener('click', function() {
                             const radio = this.querySelector('input[type="radio"]');
                             radio.checked = true;
-                            // Xóa selected khỏi tất cả các li
                             lis.forEach(l => l.classList.remove('selected'));
                             this.classList.add('selected');
                         });
@@ -893,8 +686,8 @@
                     card.dataset.qid = q.originalId;
                     card.dataset.type = 'tf';
                     card.dataset.index = idx;
-                    let itemsHTML = q.items.map((it, ii) => {
-                        const label = String.fromCharCode(97 + ii); // a,b,c,d
+                    const itemsHTML = q.items.map((it, ii) => {
+                        const label = String.fromCharCode(97+ii);
                         return `
                             <div class="tf-item" data-item="${ii}">
                                 <span class="tf-label">${label})</span>
@@ -908,23 +701,21 @@
                         `;
                     }).join('');
                     card.innerHTML = `
-                        <span class="q-num">Câu ${idx + 1} (ID gốc: ${q.originalId})</span>
+                        <span class="q-num">Câu ${idx+1} (ID gốc: ${q.originalId})</span>
                         <p class="q-text">${q.text}</p>
                         <div class="q-source">${q.source}</div>
                         <div class="tf-items">${itemsHTML}</div>
                     `;
-                    // Gắn sự kiện cho các nút Đúng/Sai
                     const tfItems = card.querySelectorAll('.tf-item');
                     tfItems.forEach(tfItem => {
                         const trueBtn = tfItem.querySelector('.tf-true-btn');
                         const falseBtn = tfItem.querySelector('.tf-false-btn');
                         const hiddenInput = tfItem.querySelector('input[type="hidden"]');
-
                         function select(val) {
                             hiddenInput.value = val;
                             trueBtn.classList.remove('active-true');
                             falseBtn.classList.remove('active-false');
-                            tfItem.classList.remove('selected-true', 'selected-false');
+                            tfItem.classList.remove('selected-true','selected-false');
                             if (val === 'true') {
                                 trueBtn.classList.add('active-true');
                                 tfItem.classList.add('selected-true');
@@ -933,8 +724,8 @@
                                 tfItem.classList.add('selected-false');
                             }
                         }
-                        trueBtn.addEventListener('click', () => select('true'));
-                        falseBtn.addEventListener('click', () => select('false'));
+                        trueBtn.addEventListener('click', ()=> select('true'));
+                        falseBtn.addEventListener('click', ()=> select('false'));
                     });
                     part2Container.appendChild(card);
                 });
@@ -947,12 +738,8 @@
                     div.className = 'essay-card';
                     div.innerHTML = `
                         <h4>${essay.title}</h4>
-                        <p><strong>Đề bài:</strong></p>
-                        <p style="white-space:pre-line;">${essay.question}</p>
-                        <details style="margin-top:10px;">
-                            <summary style="cursor:pointer;font-weight:600;color:#5d3a1a;">📖 Xem đáp án gợi ý</summary>
-                            <div class="essay-answer">${essay.answerHint}</div>
-                        </details>
+                        <p class="q-essay-text">${essay.question}</p>
+                        <textarea placeholder="Nhập câu trả lời của bạn..."></textarea>
                     `;
                     part3Container.appendChild(div);
                 });
@@ -962,26 +749,20 @@
             function gradeQuiz() {
                 let score1 = 0;
                 let score2 = 0;
-                const totalMCQ = currentMCQ.length; // 20
-                const totalTF = currentTF.length; // 6
-
-                // Chấm phần I
+                // Phần I
                 const mcqCards = part1Container.querySelectorAll('.card[data-type="mcq"]');
                 mcqCards.forEach(card => {
                     const idx = parseInt(card.dataset.index);
                     const q = currentMCQ[idx];
                     const selectedRadio = card.querySelector(`input[name="mcq_${idx}"]:checked`);
                     const allLis = card.querySelectorAll('.options li');
-                    // Reset classes
-                    allLis.forEach(li => li.classList.remove('correct-answer', 'wrong-answer'));
-                    // Highlight đáp án đúng
+                    allLis.forEach(li => li.classList.remove('correct-answer','wrong-answer'));
                     const correctLi = card.querySelector(`.options li[data-opt="${q.answerIndex}"]`);
                     if (correctLi) correctLi.classList.add('correct-answer');
-
                     if (selectedRadio) {
                         const selectedVal = parseInt(selectedRadio.value);
                         if (selectedVal === q.answerIndex) {
-                            score1 += 0.2; // mỗi câu 0.2đ
+                            score1 += 0.2;
                             card.classList.add('answered-correct');
                             card.classList.remove('answered-wrong');
                         } else {
@@ -994,12 +775,11 @@
                         card.classList.add('answered-wrong');
                         card.classList.remove('answered-correct');
                     }
-                    // Vô hiệu hóa input sau khi nộp
                     card.querySelectorAll('input[type="radio"]').forEach(r => r.disabled = true);
                     card.querySelectorAll('.options li').forEach(li => li.style.pointerEvents = 'none');
                 });
 
-                // Chấm phần II
+                // Phần II
                 const tfCards = part2Container.querySelectorAll('.card[data-type="tf"]');
                 tfCards.forEach(card => {
                     const idx = parseInt(card.dataset.index);
@@ -1010,61 +790,44 @@
                         const hiddenInput = tfItem.querySelector('input[type="hidden"]');
                         const userVal = hiddenInput.value;
                         const correctVal = q.items[ii].answer ? 'true' : 'false';
-                        // Reset highlight
-                        tfItem.classList.remove('correct-highlight', 'incorrect-highlight',
-                            'selected-true', 'selected-false');
+                        tfItem.classList.remove('correct-highlight','incorrect-highlight','selected-true','selected-false');
                         if (userVal === correctVal) {
                             correctCount++;
                             tfItem.classList.add('correct-highlight');
                         } else if (userVal !== '') {
                             tfItem.classList.add('incorrect-highlight');
                         }
-                        // Vô hiệu hóa nút
                         const btns = tfItem.querySelectorAll('button');
                         btns.forEach(b => b.disabled = true);
-                        // Hiển thị đáp án đúng
-                        if (userVal !== correctVal && userVal === '') {
-                            tfItem.classList.add('incorrect-highlight');
-                        }
                     });
-                    // Điểm mỗi câu TF: 0.5đ nếu đúng 4/4 ý; 0.25đ nếu đúng 3/4; 0đ còn lại
                     if (correctCount === 4) score2 += 0.5;
                     else if (correctCount === 3) score2 += 0.25;
                 });
 
-                // Làm tròn điểm
                 score1 = Math.round(score1 * 100) / 100;
                 score2 = Math.round(score2 * 100) / 100;
-                const totalScore = Math.round((score1 + score2) * 100) / 100;
+                const total = Math.round((score1 + score2) * 100) / 100;
 
-                // Hiển thị kết quả
                 document.getElementById('score1').textContent = score1.toFixed(2);
                 document.getElementById('score2').textContent = score2.toFixed(2);
-                document.getElementById('resultScore').textContent = totalScore.toFixed(2);
+                document.getElementById('resultScore').textContent = total.toFixed(2);
                 document.getElementById('resultBox').classList.add('show');
-
-                // Scroll tới kết quả
-                document.getElementById('resultBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-                // Vô hiệu nút nộp bài
+                document.getElementById('resultBox').scrollIntoView({ behavior:'smooth', block:'center' });
                 document.getElementById('btnSubmit').disabled = true;
             }
 
             function resetQuiz() {
-                // Xáo trộn lại
                 currentMCQ = getShuffledMCQ();
                 currentTF = getShuffledTF();
                 renderMCQ();
                 renderTF();
                 renderEssay();
-                // Ẩn kết quả
                 document.getElementById('resultBox').classList.remove('show');
-                document.getElementById('score1').textContent = '0.0';
-                document.getElementById('score2').textContent = '0.0';
+                document.getElementById('score1').textContent = '0.00';
+                document.getElementById('score2').textContent = '0.00';
                 document.getElementById('resultScore').textContent = '0.0';
                 document.getElementById('btnSubmit').disabled = false;
-                // Scroll lên đầu
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                window.scrollTo({ top:0, behavior:'smooth' });
             }
 
             // ==================== KHỞI TẠO ====================
@@ -1076,12 +839,8 @@
                 document.getElementById('btnReset').addEventListener('click', resetQuiz);
             }
 
-            // Chạy khi DOM sẵn sàng
-            if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', init);
-            } else {
-                init();
-            }
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+            else init();
         })();
     </script>
 </body>
