@@ -3,22 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ôn tập Lịch Sử 11 - HKII 2025-2026 | Siêu xe cảm hứng</title>
+    <title>Ôn tập Lịch Sử 11 - HKII 2025-2026 | Màu hồng Cherry</title>
     <style>
         :root {
-            --bg: #0d0d0d;
-            --card-bg: #1a1a1a;
-            --card-border: #333;
-            --text: #ddd;
-            --text-dim: #aaa;
-            --accent-mclaren: #F38B00;
-            --accent-porsche: #F5A623;
-            --accent: #F38B00;
-            --accent-glow: #ffaa33;
-            --correct: #2e7d32;
-            --wrong: #c62828;
+            --bg: #fff0f5;                 /* nền hồng nhạt */
+            --card-bg: #ffffff;
+            --card-border: #f8c8d8;
+            --text: #4a2030;
+            --text-dim: #7a5060;
+            --accent: #e84393;            /* hồng cherry đậm */
+            --accent-glow: #ff6b9d;
+            --correct: #2e7d32;           /* xanh lá cho đáp án đúng */
+            --wrong: #c62828;             /* đỏ cho sai */
             --font: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
-            --shadow: 0 8px 28px rgba(0,0,0,0.8);
+            --shadow: 0 6px 18px rgba(232, 67, 147, 0.12);
             --radius: 12px;
             --transition: 0.2s ease;
         }
@@ -33,7 +31,7 @@
             color: var(--text);
             line-height: 1.6;
             min-height: 100vh;
-            background-image: radial-gradient(ellipse at 30% 20%, #1c1c1c 0%, #000 90%);
+            background-image: radial-gradient(ellipse at 30% 20%, #ffe4ec 0%, #fff0f5 90%);
             background-attachment: fixed;
         }
         .container {
@@ -46,27 +44,28 @@
         .header {
             text-align: center;
             padding: 32px 20px 24px;
-            background: linear-gradient(180deg, #1e1e1e 0%, #111 100%);
+            background: linear-gradient(180deg, #ffffff 0%, #ffe4ec 100%);
             border-bottom: 3px solid var(--accent);
             margin-bottom: 32px;
             border-radius: 0 0 20px 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.7), 0 0 20px rgba(255,140,0,0.15);
+            box-shadow: 0 8px 24px rgba(232, 67, 147, 0.2);
             position: relative;
             overflow: hidden;
         }
         .header::before {
             content: '';
             position: absolute;
-            top: -30%; left: -10%;
+            top: -20%;
+            left: -10%;
             width: 120%;
-            height: 160%;
-            background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,140,0,0.03) 10px, rgba(255,140,0,0.03) 12px);
+            height: 150%;
+            background: repeating-linear-gradient(45deg, transparent, transparent 8px, rgba(232,67,147,0.05) 8px, rgba(232,67,147,0.05) 10px);
             pointer-events: none;
         }
         .header .badge {
             display: inline-block;
             background: var(--accent);
-            color: #000;
+            color: #fff;
             font-weight: 800;
             font-size: 0.85rem;
             letter-spacing: 2px;
@@ -74,25 +73,26 @@
             border-radius: 30px;
             margin-bottom: 10px;
             text-transform: uppercase;
-            box-shadow: 0 4px 15px rgba(255,140,0,0.5);
+            box-shadow: 0 4px 12px rgba(232,67,147,0.5);
         }
         .header h1 {
             font-size: 2.2rem;
             font-weight: 700;
-            color: #fff;
+            color: #4a2030;
             margin: 6px 0 4px;
             letter-spacing: 1px;
             text-transform: uppercase;
-            text-shadow: 0 0 10px rgba(255,140,0,0.3);
+            text-shadow: 0 0 8px rgba(232,67,147,0.2);
         }
         .header .sub {
             font-size: 1.1rem;
             color: var(--accent);
             font-weight: 600;
+            margin-top: 4px;
         }
         .header .meta {
             font-size: 0.9rem;
-            color: #aaa;
+            color: #a06080;
             margin-top: 6px;
             font-style: italic;
         }
@@ -121,7 +121,7 @@
         .section-points {
             font-size: 0.9rem;
             font-weight: 400;
-            color: #ccc;
+            color: #b05070;
             margin-left: 6px;
             text-transform: none;
             letter-spacing: 0;
@@ -130,31 +130,32 @@
         /* Card */
         .card {
             background: var(--card-bg);
-            border: 1px solid #2a2a2a;
+            border: 1px solid #f0b8c8;
             border-radius: var(--radius);
             padding: 20px 22px;
             margin-bottom: 18px;
-            box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+            box-shadow: var(--shadow);
             transition: all var(--transition);
             position: relative;
-            backdrop-filter: blur(2px);
         }
         .card:hover {
-            border-color: #555;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 8px rgba(255,140,0,0.2);
+            border-color: #e89bac;
+            box-shadow: 0 8px 24px rgba(232,67,147,0.18);
         }
         .card.answered-correct {
             border-left: 5px solid var(--correct);
+            background: #f0faf0;
         }
         .card.answered-wrong {
             border-left: 5px solid var(--wrong);
+            background: #fff5f5;
         }
         .card .q-num {
             font-weight: 700;
             color: var(--accent);
             font-size: 0.9rem;
             display: inline-block;
-            background: #2a1f0a;
+            background: #ffe4ec;
             padding: 3px 14px;
             border-radius: 20px;
             margin-bottom: 10px;
@@ -164,17 +165,17 @@
             font-weight: 600;
             font-size: 1rem;
             margin-bottom: 12px;
-            color: #eee;
+            color: #4a2030;
         }
         .card .q-source {
             font-style: italic;
             font-size: 0.85rem;
-            color: #aaa;
+            color: #8b6070;
             margin-bottom: 12px;
             padding: 8px 14px;
-            background: #262626;
+            background: #fff5f8;
             border-radius: 6px;
-            border-left: 3px solid #444;
+            border-left: 3px solid #f0b8c8;
         }
 
         /* Options */
@@ -191,31 +192,31 @@
             padding: 12px 16px;
             border-radius: 8px;
             cursor: pointer;
-            border: 1.5px solid #2a2a2a;
+            border: 1.5px solid #f0b8c8;
             transition: all var(--transition);
-            background: #1e1e1e;
+            background: #fffafc;
             user-select: none;
         }
         .options li:hover {
-            background: #2c2c2c;
-            border-color: #555;
+            background: #ffe4ec;
+            border-color: #e89bac;
         }
         .options li.selected {
-            background: #332200;
+            background: #ffe0ec;
             border-color: var(--accent);
-            color: #fff;
+            color: #4a2030;
             font-weight: 500;
         }
         .options li.correct-answer {
-            background: #1e3b1e !important;
+            background: #e0f5e0 !important;
             border-color: #4caf50 !important;
-            color: #c8e6c9 !important;
+            color: #1b5e20 !important;
             font-weight: 600;
         }
         .options li.wrong-answer {
-            background: #3b1e1e !important;
+            background: #ffe0e0 !important;
             border-color: #ef5350 !important;
-            color: #ffcdd2 !important;
+            color: #b71c1c !important;
         }
         .options input[type="radio"] {
             margin-top: 2px;
@@ -243,29 +244,29 @@
             gap: 12px;
             padding: 10px 14px;
             border-radius: 8px;
-            background: #1e1e1e;
-            border: 1.5px solid #2a2a2a;
+            background: #fffafc;
+            border: 1.5px solid #f0b8c8;
             transition: all var(--transition);
             user-select: none;
         }
         .tf-item:hover {
-            background: #2c2c2c;
-            border-color: #555;
+            background: #ffe4ec;
+            border-color: #e89bac;
         }
         .tf-item.selected-true {
-            background: #332200;
+            background: #ffe0ec;
             border-color: var(--accent);
         }
         .tf-item.selected-false {
-            background: #2a1f1f;
-            border-color: #885555;
+            background: #f5e0e0;
+            border-color: #dba0a0;
         }
         .tf-item.correct-highlight {
-            background: #1e3b1e !important;
+            background: #e0f5e0 !important;
             border-color: #4caf50 !important;
         }
         .tf-item.incorrect-highlight {
-            background: #3b1e1e !important;
+            background: #ffe0e0 !important;
             border-color: #ef5350 !important;
         }
         .tf-item .tf-label {
@@ -277,7 +278,7 @@
         .tf-item .tf-text {
             flex: 1;
             font-size: 0.93rem;
-            color: #ddd;
+            color: #4a2030;
         }
         .tf-buttons {
             display: flex;
@@ -287,30 +288,30 @@
         .tf-buttons button {
             padding: 6px 18px;
             border-radius: 20px;
-            border: 1.5px solid #555;
-            background: #1a1a1a;
+            border: 1.5px solid #d0a0b0;
+            background: #fff;
             cursor: pointer;
             font-weight: 600;
             font-size: 0.85rem;
             transition: all var(--transition);
-            color: #ccc;
+            color: #6b4a5a;
             letter-spacing: 0.5px;
         }
         .tf-buttons button:hover {
-            border-color: #999;
-            color: #fff;
-            background: #2a2a2a;
+            border-color: #b08090;
+            color: #4a2030;
+            background: #fff0f5;
         }
         .tf-buttons button.active-true {
             background: var(--accent);
-            color: #000;
+            color: #fff;
             border-color: var(--accent);
-            box-shadow: 0 0 10px rgba(255,140,0,0.4);
+            box-shadow: 0 0 8px rgba(232,67,147,0.4);
         }
         .tf-buttons button.active-false {
-            background: #555;
+            background: #b08090;
             color: #fff;
-            border-color: #777;
+            border-color: #b08090;
         }
 
         /* Buttons */
@@ -330,27 +331,26 @@
             cursor: pointer;
             letter-spacing: 1px;
             transition: all 0.25s;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
             text-transform: uppercase;
         }
         .btn-submit {
             background: var(--accent);
-            color: #000;
+            color: #fff;
             border: 1px solid var(--accent);
         }
         .btn-submit:hover {
-            background: #ffaa33;
-            box-shadow: 0 6px 25px rgba(255,140,0,0.7);
+            background: #d6336c;
+            box-shadow: 0 6px 20px rgba(232,67,147,0.5);
             transform: translateY(-2px);
         }
         .btn-reset {
             background: transparent;
-            color: #fff;
-            border: 2px solid #555;
+            color: var(--accent);
+            border: 2px solid var(--accent);
         }
         .btn-reset:hover {
-            border-color: #fff;
-            background: #1a1a1a;
+            background: #fff0f5;
             transform: translateY(-2px);
         }
         .btn:disabled {
@@ -361,13 +361,13 @@
 
         /* Result */
         .result-box {
-            background: #111;
+            background: #fff;
             border: 2px solid var(--accent);
             border-radius: 16px;
             padding: 28px;
             margin: 24px 0;
             text-align: center;
-            box-shadow: 0 0 30px rgba(255,140,0,0.2);
+            box-shadow: 0 8px 30px rgba(232,67,147,0.15);
             display: none;
         }
         .result-box.show {
@@ -382,11 +382,11 @@
             font-size: 3.5rem;
             font-weight: 800;
             color: var(--accent);
-            text-shadow: 0 0 15px rgba(255,140,0,0.6);
+            text-shadow: 0 0 12px rgba(232,67,147,0.3);
         }
         .result-detail {
             font-size: 1rem;
-            color: #ccc;
+            color: #4a2030;
             margin-top: 4px;
         }
         .result-breakdown {
@@ -396,19 +396,19 @@
             flex-wrap: wrap;
             margin-top: 14px;
             font-size: 0.95rem;
-            color: #ddd;
+            color: #4a2030;
         }
         .result-breakdown span {
-            background: #1e1e1e;
+            background: #fff5f8;
             padding: 6px 18px;
             border-radius: 20px;
-            border: 1px solid #333;
+            border: 1px solid #f0b8c8;
         }
 
         /* Essay textarea */
         .essay-card {
-            background: #1a1a1a;
-            border: 1px solid #333;
+            background: #fff;
+            border: 1px solid #f0b8c8;
             border-radius: var(--radius);
             padding: 18px 20px;
             margin-bottom: 16px;
@@ -419,17 +419,17 @@
             font-size: 1.05rem;
         }
         .essay-card .q-essay-text {
-            color: #ddd;
+            color: #4a2030;
             white-space: pre-line;
             margin-bottom: 14px;
             font-size: 0.95rem;
         }
         .essay-card textarea {
             width: 100%;
-            background: #0d0d0d;
-            border: 1px solid #444;
+            background: #fffafc;
+            border: 1px solid #f0b8c8;
             border-radius: 8px;
-            color: #eee;
+            color: #4a2030;
             padding: 14px;
             font-size: 0.9rem;
             resize: vertical;
@@ -439,28 +439,22 @@
         .essay-card textarea:focus {
             border-color: var(--accent);
             outline: none;
-            box-shadow: 0 0 8px rgba(255,140,0,0.3);
+            box-shadow: 0 0 8px rgba(232,67,147,0.3);
         }
 
         .footer {
             text-align: center;
             font-size: 0.8rem;
-            color: #666;
+            color: #b08090;
             margin-top: 40px;
             padding-top: 16px;
-            border-top: 1px solid #222;
+            border-top: 1px solid #f0b8c8;
         }
+
         @media (max-width: 600px) {
-            .container {
-                padding: 10px 10px 40px;
-            }
-            .header h1 {
-                font-size: 1.6rem;
-            }
-            .btn {
-                padding: 12px 24px;
-                font-size: 0.9rem;
-            }
+            .container { padding: 10px 10px 40px; }
+            .header h1 { font-size: 1.6rem; }
+            .btn { padding: 12px 24px; font-size: 0.9rem; }
         }
     </style>
 </head>
@@ -471,7 +465,7 @@
             <span class="badge">2025 – 2026</span>
             <h1>Ôn tập cuối kỳ II</h1>
             <p class="sub">Môn Lịch sử 11</p>
-            <p class="meta">🔄 Tự động xáo trộn câu hỏi & đáp án mỗi lần tải lại trang</p>
+            <p class="meta">🌸 Tự động xáo trộn câu hỏi & đáp án mỗi lần tải lại trang 🌸</p>
         </div>
 
         <form id="quizForm" autocomplete="off">
@@ -497,7 +491,7 @@
             <div id="part3-container"></div>
 
             <div class="btn-row">
-                <button type="button" class="btn btn-submit" id="btnSubmit">⚡ Nộp bài & Chấm điểm</button>
+                <button type="button" class="btn btn-submit" id="btnSubmit">🌸 Nộp bài & Chấm điểm</button>
                 <button type="button" class="btn btn-reset" id="btnReset">🔄 Làm lại (xáo trộn mới)</button>
             </div>
         </form>
@@ -510,10 +504,10 @@
                 <span>📌 Phần I: <strong id="score1">0.00</strong> / 4.00</span>
                 <span>📌 Phần II: <strong id="score2">0.00</strong> / 3.00</span>
             </div>
-            <p style="margin-top:12px; font-size:0.85rem; color:#aaa;">✍️ Phần tự luận (3đ) không tính vào điểm hiển thị.</p>
+            <p style="margin-top:12px; font-size:0.85rem; color:#a06080;">✍️ Phần tự luận (3đ) không tính vào điểm hiển thị.</p>
         </div>
         <div class="footer">
-            ⚡ Giao diện lấy cảm hứng từ McLaren P1 & Porsche 918 Spyder
+            🌸 Giao diện màu hồng cherry blossom – Ôn thi nhẹ nhàng 🌸
         </div>
     </div>
 
